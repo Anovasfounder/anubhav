@@ -40,14 +40,14 @@ function Index() {
         const element = entry.target as HTMLElement;
         if (!entry.isIntersecting) {
           if (entry.boundingClientRect.top >= window.innerHeight) {
-            element.dataset.reveal = "waiting";
+            element.dataset["reveal"] = "waiting";
           }
           continue;
         }
         observer.unobserve(element);
-        if (element.dataset.reveal === "waiting") {
+        if (element.dataset["reveal"] === "waiting") {
           element.style.setProperty("--entrance-delay", `${delay}ms`);
-          element.dataset.reveal = "visible";
+          element.dataset["reveal"] = "visible";
           delay = Math.min(delay + 85, 255);
         }
       }
@@ -58,7 +58,7 @@ function Index() {
     return () => {
       observer.disconnect();
       items.forEach((item) => {
-        delete item.dataset.reveal;
+        delete item.dataset["reveal"];
         item.style.removeProperty("--entrance-delay");
       });
     };

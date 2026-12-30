@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUpRight, PenTool, Scissors, Terminal } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { owner } from "@/content/site";
+import { owner, portfolioControls, projects } from "@/content/site";
 
 function Chip({ children, blue = false }: { children: React.ReactNode; blue?: boolean }) {
   return (
@@ -32,7 +32,10 @@ function LocalTime() {
 
 export function Hero() {
   return (
-    <section id="top" className="relative flex min-h-svh flex-col overflow-hidden px-6 pt-36 pb-10">
+    <section
+      id="top"
+      className="relative flex min-h-svh flex-col overflow-hidden px-6 pt-28 pb-10 md:pt-36"
+    >
       {/* dot grid, fading out from the centre */}
       <div
         aria-hidden="true"
@@ -83,22 +86,40 @@ export function Hero() {
           </em>
         </h1>
 
-        <p className="rise-in mt-8 max-w-xl text-[17px] leading-relaxed text-muted-foreground [animation-delay:240ms]">
-          Product designer and developer. This isn't really a portfolio — it's a diary. The work, the
-          songs on repeat, the books on my shelf. All of it.
-        </p>
+        <div className="mt-8 flex flex-col gap-10 md:flex-row md:items-center md:justify-between">
+          <div className="max-w-xl">
+            <p className="rise-in text-[17px] leading-relaxed text-muted-foreground [animation-delay:240ms]">
+              Product designer and developer. This isn't really a portfolio — it's a diary. The
+              work, the songs on repeat, the books on my shelf. All of it.
+            </p>
 
-        <div className="rise-in mt-10 flex flex-wrap items-center gap-3 [animation-delay:360ms]">
-          <Button asChild variant="gloss" size="pill">
-            <a href="#work">
-              See the work <ArrowDown />
-            </a>
-          </Button>
-          <Button asChild variant="glossWhite" size="pill">
-            <a href="#talk">
-              Book a call <ArrowUpRight />
-            </a>
-          </Button>
+            <div className="rise-in mt-8 flex flex-wrap items-center gap-3 [animation-delay:360ms]">
+              <Button asChild variant="gloss" size="pill">
+                <a href="#work">
+                  See the work <ArrowDown />
+                </a>
+              </Button>
+              <Button asChild variant="glossWhite" size="pill">
+                <a href="#talk">
+                  Book a call <ArrowUpRight />
+                </a>
+              </Button>
+            </div>
+          </div>
+          <a
+            href="#work"
+            className="work-folder rise-in self-center rounded-3xl outline-offset-8 [animation-delay:420ms]"
+          >
+            <span className="folder-back" aria-hidden="true" />
+            {projects.slice(-3).map((project) => (
+              <img key={project.slug} className="folder-cover" src={project.image} alt="" />
+            ))}
+            <span className="folder-front">
+              <strong>{portfolioControls.folder}</strong>
+              <span className="text-[13px]">{portfolioControls.count}</span>
+              <ArrowDown aria-hidden="true" className="absolute right-5 bottom-5 size-5" />
+            </span>
+          </a>
         </div>
       </div>
 

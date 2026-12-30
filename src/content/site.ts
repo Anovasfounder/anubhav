@@ -175,3 +175,18 @@ export const socials = [
   { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/" },
   { id: "dribbble", label: "Dribbble", href: "https://dribbble.com/" },
 ] as const;
+
+export const portfolioControls = {
+  folder: "Selected work",
+  count: `${projects.length} projects`,
+  previous: "Previous song",
+  next: "Next song",
+  spin: "Spin the record",
+  stop: "Stop the record",
+  copy: "Copy email",
+  copied: "Email copied",
+  send: "Open email draft",
+  draftReady: "Draft ready",
+  finish: "Send it in your email app.",
+  edit: "Edit message",
+};

@@ -408,3 +408,221 @@
     inset 0 0 0 1px oklch(1 0 0 / 8%),
     0 20px 40px -18px oklch(0.2 0.012 260 / 55%);
 }
+
+/* Project covers sit between a tabbed back and a translucent front. */
+.work-folder {
+  position: relative;
+  flex: none;
+  width: clamp(12rem, 21vw, 16rem);
+  aspect-ratio: 4 / 3;
+  perspective: 650px;
+  margin-inline: 1rem;
+}
+
+.folder-back,
+.folder-back::before {
+  position: absolute;
+  border-radius: 12% / 17%;
+  background: linear-gradient(150deg, var(--tone-sky), var(--primary-deep));
+  box-shadow:
+    inset 0 1px 2px #fff9,
+    var(--shadow-float);
+}
+.folder-back {
+  inset: 12% 1% 0;
+}
+.folder-back::before {
+  content: "";
+  inset: -12% 56% 85% 0;
+  border-radius: 16px 20px 0 0;
+  background: var(--tone-sky);
+  box-shadow: inset 1px 1px 1px #fff9;
+}
+.folder-cover {
+  position: absolute;
+  inset: 21% 7% auto;
+  width: 86%;
+  height: 71%;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px #fff6,
+    0 -4px 14px #00134626;
+  transition: transform 650ms var(--ease-glide);
+}
+.folder-cover:nth-of-type(1) {
+  transform: translate(-3%, -8%) rotate(-5deg);
+}
+.folder-cover:nth-of-type(2) {
+  transform: translate(4%, -3%) rotate(5deg);
+}
+.folder-cover:nth-of-type(3) {
+  transform: translateY(5%);
+}
+.folder-front {
+  position: absolute;
+  inset: 41% 1% 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0.85rem 1.25rem;
+  color: white;
+  background: linear-gradient(155deg, #c4ebff29, #00399b80 45%, #001952eb);
+  backdrop-filter: blur(10px) saturate(155%);
+  box-shadow:
+    inset 0 1px 2px #fff9,
+    inset 0 0 0 1px #ffffff59,
+    var(--shadow-float);
+  border-radius: 23px;
+  transform-origin: bottom;
+  transform: rotateX(-16deg);
+  transition: transform 650ms var(--ease-glide);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .work-folder:is(:hover, :focus-visible) {
+    & .folder-cover:nth-of-type(1) {
+      transform: translate(-8%, -26%) rotate(-10deg);
+    }
+    & .folder-cover:nth-of-type(2) {
+      transform: translate(9%, -19%) rotate(9deg);
+    }
+    & .folder-cover:nth-of-type(3) {
+      transform: translateY(-5%);
+    }
+    & .folder-front {
+      transform: rotateX(-31deg);
+    }
+  }
+}
+
+.record-deck {
+  padding: clamp(1rem, 3vw, 2rem);
+  background-size: cover;
+  background-position: center;
+  border-radius: 2.5rem;
+  box-shadow:
+    inset 0 1px 2px #fffa,
+    var(--shadow-float);
+  max-width: 30rem;
+  width: 100%;
+  margin-inline: auto;
+}
+.record-deck button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  cursor: pointer;
+  & svg {
+    width: 18px;
+  }
+  &:hover:not(.gloss-blue) {
+    background: var(--muted);
+  }
+}
+@utility frost-control {
+  cursor: pointer;
+  background: #00205970;
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    inset 0 1px 1px #fff8,
+    inset 0 0 0 1px #fff3,
+    var(--shadow-soft);
+  transition: background 300ms ease;
+  &:hover {
+    background: #002059a6;
+  }
+}
+
+/* Keep each chapter flat while reading. Anchor the tilt to its visible edge. */
+@keyframes chapter-entry {
+  from {
+    transform: perspective(1200px) translateY(5svh) rotateX(-4deg) scale(0.94);
+    opacity: 0.5;
+  }
+  to {
+    transform: perspective(1200px) translateY(0) rotateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes chapter-exit {
+  from {
+    transform-origin: bottom;
+    transform: perspective(1200px) translateY(0) rotateX(0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform-origin: bottom;
+    transform: perspective(1200px) translateY(8svh) rotateX(4deg) scale(0.94);
+    opacity: 0.42;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main > section:not(#top),
+    main + footer {
+      transform-origin: top;
+      animation:
+        chapter-entry linear backwards,
+        chapter-exit linear forwards;
+      animation-timeline: view(), view();
+      animation-range:
+        entry 0% entry 80%,
+        exit 12% exit 100%;
+    }
+  }
+}
+
+.draft-button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+}
+
+button.draft-button {
+  cursor: pointer;
+}
+
+.message-bar[data-ready="true"] .draft-button {
+  background: linear-gradient(#35cd78, #098543);
+  color: white;
+  box-shadow:
+    inset 0 1px 2px #ffffff80,
+    0 5px 14px -5px #00854a80;
+}
+
+@keyframes draft-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(3px);
+  }
+}
+
+@keyframes draft-confirm {
+  0% {
+    transform: scale(0.68);
+  }
+  55% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .draft-copy,
+  .message-bar input {
+    animation: draft-arrive 480ms var(--ease-glide) backwards;
+  }
+  .message-bar[data-ready="true"] .draft-button {
+    animation: draft-confirm 470ms ease-out;
+  }
+}

@@ -1,0 +1,84 @@
+import { useEffect, useState } from "react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { owner } from "@/content/site";
+
+function LocalTime() {
+  const [time, setTime] = useState<string | null>(null);
+  useEffect(() => {
+    const fmt = new Intl.DateTimeFormat("en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: owner.timeZone,
+    });
+    const tick = () => setTime(fmt.format(new Date()));
+    tick();
+    const id = window.setInterval(tick, 20_000);
+    return () => window.clearInterval(id);
+  }, []);
+  return <span className="tabular-nums">{time ?? "––:––"}</span>;
+}
+
+export function Hero() {
+  return (
+    <section id="top" className="relative flex min-h-svh flex-col overflow-hidden px-6 pt-36 pb-10">
+      {/* dot grid, fading out from the centre */}
+      <div
+        aria-hidden="true"
+        className="dot-grid absolute inset-0 [mask-image:radial-gradient(75%_60%_at_50%_45%,black,transparent)]"
+      />
+      {/* soft blue breath at the top, vignette at the edges */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[radial-gradient(60%_45%_at_50%_0%,color-mix(in_oklab,var(--primary-glow)_38%,transparent),transparent),radial-gradient(120%_100%_at_50%_50%,transparent_55%,color-mix(in_oklab,var(--foreground)_9%,transparent))]"
+      />
+
+      <div className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center">
+        <div className="rise-in glass mb-9 inline-flex w-fit items-center gap-2.5 rounded-full px-3.5 py-1.5 text-[13px] text-muted-foreground">
+          <span className="relative flex size-2">
+            <span className="absolute inset-0 motion-safe:animate-ping [animation-iteration-count:2] rounded-full bg-primary/50" />
+            <span className="relative size-2 rounded-full bg-primary" />
+          </span>
+          Open for new work
+          <span aria-hidden="true" className="font-serif text-foreground">
+            序
+          </span>
+        </div>
+
+        <h1 className="rise-in font-display text-[clamp(2.5rem,6.4vw,5.5rem)] leading-[1.02] font-bold tracking-[-0.035em] text-balance [animation-delay:120ms]">
+          <span className="block">{owner.name} designs,</span>
+          codes and edits<br />
+          things you can{" "}
+          <em className="ink-word pr-[0.06em] font-serif text-[1.12em] font-normal tracking-[-0.02em] text-primary">
+            feel.
+          </em>
+        </h1>
+
+        <p className="rise-in mt-8 max-w-[42ch] text-[17px] leading-relaxed text-muted-foreground [animation-delay:240ms]">
+          Product designer and developer. This isn't really a portfolio — it's a diary. The work, the
+          songs on repeat, the books on my shelf. All of it.
+        </p>
+
+        <div className="rise-in mt-10 flex flex-wrap items-center gap-3 [animation-delay:360ms]">
+          <Button asChild variant="gloss" size="pill">
+            <a href="#work">
+              See the work <ArrowDown />
+            </a>
+          </Button>
+          <Button asChild variant="glossWhite" size="pill">
+            <a href="#talk">
+              Book a call <ArrowUpRight />
+            </a>
+          </Button>
+        </div>
+      </div>
+
+      <div className="relative mx-auto mt-16 border-t border-border/70 pt-4 flex w-full max-w-5xl items-end justify-between text-[13px] text-muted-foreground">
+        <p>
+          {owner.place} · <LocalTime /> right now
+        </p>
+        <p className="hidden sm:block">Scroll slowly. It's a short book.</p>
+      </div>
+    </section>
+  );
+}

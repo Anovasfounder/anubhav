@@ -1,3 +1,4 @@
+import train from "@/assets/footer-train.jpg";
 import { Dribbble, Github, Instagram, Linkedin } from "lucide-react";
 import { owner, socials } from "@/content/site";
 
@@ -19,7 +20,8 @@ const icons = {
 
 export function Footer() {
   return (
-    <footer className="px-6 pt-16 pb-12">
+    <footer className="relative isolate overflow-clip px-6 pt-16 pb-12">
+      <img src={train} alt="" loading="lazy" width={960} height={320} className="footer-train" />
       <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
         <ul className="flex flex-wrap justify-center gap-2.5">
           {socials.map((s) => {

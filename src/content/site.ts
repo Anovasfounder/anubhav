@@ -190,3 +190,37 @@ export const portfolioControls = {
   finish: "Send it in your email app.",
   edit: "Edit message",
 };
+
+export const workCopy = {
+  label: "Selected work",
+  heading: "Open a folder.",
+  accent: "See how I work.",
+  story: "Project story",
+  close: "Close folder",
+  count: (n: number) => `${n} ${n === 1 ? "project" : "projects"}`,
+};
+
+type Skill = (typeof crafts)[number]["name"];
+
+export const workBySkill: Record<Skill, Record<string, string>> = {
+  Code: {
+    orbit: "Real-time glass effects tuned to run smoothly on a five-year-old phone.",
+    kumo: "A web editor with a custom cursor, a save sound and a quiet empty state.",
+    lumen: "The first iOS build, from the balance screen to the launch version.",
+  },
+  "Product design": {
+    lumen: "One number and one action per screen to make checking a balance feel calmer.",
+    kumo: "A writing tool with one font, one colour and no settings to configure.",
+  },
+  "UI / UX": {
+    kumo: "The interface disappears as soon as you start typing.",
+    orbit: "An interface that brings the studio’s glass and motion work into the browser.",
+  },
+  Editing: {
+    hanami: "A forty-second cut shaped by the rhythm of handheld footage and moments of silence.",
+    lumen: "The launch film, made alongside the product and its first iOS build.",
+  },
+  "Creative direction": {
+    hanami: "A spring palette, soft grain and a colour grade inspired by painted anime backgrounds.",
+  },
+};

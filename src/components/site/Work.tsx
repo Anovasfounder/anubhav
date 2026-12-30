@@ -1,6 +1,15 @@
-import { Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
-import { darkTones, projects, toneVar, type Project } from "@/content/site";
+import { useRef } from "react";
+import { Aperture, ChevronDown, CodeXml, Layers3, PanelsTopLeft, Scissors, X } from "lucide-react";
+import { Drawer } from "vaul";
+import {
+  crafts,
+  darkTones,
+  projects,
+  toneVar,
+  workBySkill,
+  workCopy,
+  type Project,
+} from "@/content/site";
 import { SectionLabel } from "./SectionLabel";
 
 export function ProjectMark({ project, className = "" }: { project: Project; className?: string }) {
@@ -17,53 +26,149 @@ export function ProjectMark({ project, className = "" }: { project: Project; cla
   );
 }
 
+const folderStyles = {
+  Code: { icon: CodeXml, color: "blue" },
+  "Product design": { icon: Layers3, color: "violet" },
+  "UI / UX": { icon: PanelsTopLeft, color: "mint" },
+  Editing: { icon: Scissors, color: "amber" },
+  "Creative direction": { icon: Aperture, color: "rose" },
+};
+
+function SkillFolder({ skill }: { skill: (typeof crafts)[number] }) {
+  const { icon: Icon, color } = folderStyles[skill.name];
+  const examples = Object.entries(workBySkill[skill.name]).flatMap(([slug, note]) => {
+    const project = projects.find((item) => item.slug === slug);
+    return project ? [{ project, note }] : [];
+  });
+  const trigger = useRef<HTMLButtonElement>(null);
+  const count = workCopy.count(examples.length);
+
+  return (
+    <li className="reveal min-w-0">
+      <Drawer.Root autoFocus>
+        <Drawer.Trigger ref={trigger} className="skill-trigger" data-color={color}>
+          <span className="work-folder" aria-hidden="true">
+            <span className="folder-back" />
+            {examples.slice(0, 3).map(({ project }) => (
+              <img
+                key={project.slug}
+                className="folder-cover"
+                src={project.image}
+                alt=""
+                loading="lazy"
+              />
+            ))}
+            <span className="folder-front">
+              <Icon strokeWidth={1.6} />
+            </span>
+          </span>
+          <span className="mt-5 block font-display text-[15px] font-semibold tracking-tight sm:text-lg">
+            {skill.name}
+          </span>
+          <span className="text-[13px] text-muted-foreground">{count}</span>
+        </Drawer.Trigger>
+        <Drawer.Portal>
+          <Drawer.Overlay className="fixed inset-0 z-[70] bg-slate-950/30 backdrop-blur-md" />
+          <Drawer.Content
+            className="skill-sheet"
+            data-color={color}
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              trigger.current?.focus({ preventScroll: true });
+            }}
+          >
+            <div className="mx-auto mt-3 h-1.5 w-12 shrink-0 rounded-full bg-foreground/20" />
+            <div className="flex items-center gap-3 px-5 py-4 sm:px-8">
+              <span className="skill-symbol">
+                <Icon aria-hidden="true" />
+              </span>
+              <div>
+                <Drawer.Title className="font-display text-xl font-bold tracking-tight sm:text-2xl">
+                  {skill.name}
+                </Drawer.Title>
+                <p className="text-sm text-muted-foreground">{count}</p>
+              </div>
+              <Drawer.Close
+                aria-label={workCopy.close}
+                className="gloss-white ml-auto grid size-10 shrink-0 cursor-pointer place-items-center rounded-full"
+              >
+                <X size={19} />
+              </Drawer.Close>
+            </div>
+            <div
+              className="min-h-0 overflow-y-auto overscroll-contain px-5 pb-16 sm:px-8"
+              tabIndex={0}
+            >
+              <Drawer.Description className="mb-6 max-w-xl text-muted-foreground">
+                {skill.line}
+              </Drawer.Description>
+              <div className="space-y-8">
+                {examples.map(({ project, note }) => (
+                  <article className="surface overflow-hidden rounded-3xl" key={project.slug}>
+                    <img
+                      src={project.image}
+                      width={1600}
+                      height={900}
+                      alt=""
+                      className="aspect-video w-full object-cover"
+                    />
+                    <div className="p-5 sm:p-7">
+                      <div className="flex items-center gap-3">
+                        <ProjectMark project={project} className="size-11 text-lg" />
+                        <div>
+                          <h3 className="font-display text-lg font-semibold tracking-tight">
+                            {project.company}
+                          </h3>
+                          <p className="text-xs text-muted-foreground">
+                            {project.role} · {project.year}
+                          </p>
+                        </div>
+                      </div>
+                      <h4 className="mt-5 font-display text-2xl font-bold tracking-tight sm:text-3xl">
+                        {project.title}
+                      </h4>
+                      <p className="mt-2 leading-relaxed text-muted-foreground">{note}</p>
+                      <details className="group mt-5 border-t border-border pt-4">
+                        <summary className="flex cursor-pointer items-center justify-between text-sm font-medium text-primary">
+                          {workCopy.story}
+                          <ChevronDown className="size-4 transition-transform group-open:rotate-180" />
+                        </summary>
+                        {project.story.map((paragraph) => (
+                          <p className="mt-4 leading-relaxed" key={paragraph}>
+                            {paragraph}
+                          </p>
+                        ))}
+                      </details>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </Drawer.Content>
+        </Drawer.Portal>
+      </Drawer.Root>
+    </li>
+  );
+}
+
 export function Work() {
   return (
     <section id="work" className="scroll-mt-24 px-6 py-28 md:py-40">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-5xl">
           <SectionLabel kanji="作" index="02">
-            What I did till now
+            {workCopy.label}
           </SectionLabel>
-          <h2 className="reveal mt-8 max-w-2xl font-display text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.08] font-bold tracking-[-0.03em] text-balance">
-            Things I made,{" "}
+          <h2 className="reveal mt-8 font-display text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.08] font-bold tracking-[-0.03em] text-balance">
+            {workCopy.heading}{" "}
             <em className="font-serif text-[1.1em] font-normal tracking-[-0.01em] text-muted-foreground">
-              and would happily make again.
+              {workCopy.accent}
             </em>
           </h2>
         </div>
-
-        <ul className="mt-16 grid gap-x-6 gap-y-14 md:grid-cols-2">
-          {projects.map((p, i) => (
-            <li key={p.slug} className="reveal">
-              <Link to="/work/$slug" params={{ slug: p.slug }} className="group block rounded-[2rem] outline-offset-8">
-                <div className="grain vignette relative aspect-[16/10] overflow-hidden rounded-[2rem] bg-muted shadow-(--shadow-float)">
-                  <img
-                    src={p.image}
-                    alt=""
-                    loading={i < 2 ? "eager" : "lazy"}
-                    width={1600}
-                    height={900}
-                    className="size-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
-                  />
-                  <span className="glass absolute right-4 bottom-4 z-2 flex translate-y-2 items-center gap-1 rounded-full py-1.5 pr-2.5 pl-3.5 text-[13px] font-medium opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-                    Open <ArrowUpRight className="size-3.5" />
-                  </span>
-                </div>
-                <div className="mt-5 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 px-2">
-                  <ProjectMark project={p} className="mt-0.5 size-11 text-lg" />
-                  <div className="min-w-0">
-                    <h3 className="font-display text-[19px] leading-snug font-semibold tracking-[-0.02em] transition-colors group-hover:text-primary">
-                      {p.title}
-                    </h3>
-                    <p className="mt-1 text-[13px] text-muted-foreground">
-                      <span className="font-medium text-foreground">{p.company}</span> · {p.role} · {p.year}
-                    </p>
-                    <p className="mt-2.5 max-w-md text-[15px] leading-relaxed text-muted-foreground">{p.short}</p>
-                  </div>
-                </div>
-              </Link>
-            </li>
+        <ul className="mt-20 flex flex-wrap justify-center gap-x-6 gap-y-14 [&>li]:w-[calc(50%-0.75rem)] sm:[&>li]:w-[calc(33.33%-1rem)] lg:[&>li]:w-[calc(20%-1.2rem)]">
+          {crafts.map((skill) => (
+            <SkillFolder key={skill.name} skill={skill} />
           ))}
         </ul>
       </div>

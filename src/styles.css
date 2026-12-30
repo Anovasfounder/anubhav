@@ -328,7 +328,6 @@
     }
   }
 
-  #work li > a,
   .craft-cards > .reveal,
   #rewind ol button,
   #top a svg,
@@ -341,12 +340,7 @@
     animation-delay: 0s;
   }
 
-  #work li > a:focus-visible {
-    transform: translateY(-6px);
-  }
-
   @media (hover: hover) and (pointer: fine) {
-    #work li > a:hover,
     .craft-cards > .reveal:hover {
       transform: translateY(-7px) scale(1.012);
     }
@@ -479,7 +473,8 @@
   transition: transform 650ms var(--ease-glide);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .work-folder:is(:hover, :focus-visible) {
+  a.work-folder:is(:hover, :focus-visible),
+  .skill-trigger:is(:hover, :focus-visible) .work-folder {
     & .folder-cover:nth-of-type(1) {
       transform: translate(-8%, -26%) rotate(-10deg);
     }
@@ -625,4 +620,115 @@ button.draft-button {
   .message-bar[data-ready="true"] .draft-button {
     animation: draft-confirm 470ms ease-out;
   }
+}
+
+/* A glimpse of the train, feathered into the bottom corner. */
+@utility footer-train {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  right: -12%;
+  bottom: -0.75rem;
+  width: 75%;
+  opacity: 0.17;
+  mask-image: radial-gradient(ellipse 66% 82% at 78% 97%, black 25%, transparent 100%);
+
+  @media (width >= 40rem) {
+    width: min(42%, 30rem);
+    right: -3rem;
+    bottom: -1.5rem;
+  }
+}
+
+.skill-trigger,
+.skill-sheet {
+  --accent: var(--primary);
+  &[data-color="violet"] {
+    --accent: oklch(0.57 0.21 295);
+  }
+  &[data-color="mint"] {
+    --accent: oklch(0.57 0.12 172);
+  }
+  &[data-color="amber"] {
+    --accent: oklch(0.68 0.18 51);
+  }
+  &[data-color="rose"] {
+    --accent: oklch(0.6 0.21 4);
+  }
+  --highlight: color-mix(in oklab, var(--accent) 55%, white);
+}
+
+.skill-trigger {
+  display: block;
+  width: 100%;
+  cursor: pointer;
+  border-radius: 1rem;
+  outline-offset: 6px;
+
+  & .work-folder {
+    display: block;
+    width: 92%;
+    margin: auto;
+    max-width: 13rem;
+  }
+
+  & .folder-back {
+    background: linear-gradient(155deg, var(--highlight), var(--accent));
+    &::before {
+      background: var(--highlight);
+    }
+  }
+
+  & .folder-front {
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 10% / 20%;
+    background: linear-gradient(
+      160deg,
+      color-mix(in oklab, var(--highlight) 65%, transparent),
+      var(--accent) 92%
+    );
+    box-shadow:
+      inset 0 2px 2px #fff8,
+      inset 0 0 0 1px #ffffff56,
+      0 15px 25px -14px color-mix(in oklab, var(--accent) 60%, transparent);
+
+    & svg {
+      width: 25%;
+      height: 54%;
+      filter: drop-shadow(0 2px 4px #0002);
+    }
+  }
+}
+
+.skill-sheet {
+  position: fixed;
+  z-index: 71;
+  inset: auto 0 0;
+  margin-inline: auto;
+  width: min(100%, 46rem);
+  max-height: 91dvh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 2rem 2rem 0 0;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--accent) 10%, var(--background)),
+    var(--background) 14rem
+  );
+  box-shadow: 0 -12px 64px #09163224;
+  outline: none;
+}
+.skill-symbol {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: linear-gradient(155deg, var(--highlight), var(--accent));
+  border-radius: 30%;
+  color: white;
+  box-shadow:
+    inset 0 1px 1px #fff9,
+    var(--shadow-soft);
 }

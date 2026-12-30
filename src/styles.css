@@ -351,3 +351,45 @@
     inset 0 0 0 1px oklch(1 0 0 / 8%),
     0 20px 40px -18px oklch(0.2 0.012 260 / 55%);
 }
+
+/* A short pen stroke under the closing word of the introduction. */
+.ink-word {
+  position: relative;
+  display: inline-block;
+}
+.ink-word::after {
+  content: "";
+  position: absolute;
+  inset: auto 2% -0.04em 0;
+  height: 0.095em;
+  border-bottom: 2px solid currentColor;
+  border-radius: 50%;
+  transform: rotate(-4deg);
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ink-word::after { animation: pen-stroke 550ms 480ms ease-out backwards; }
+  .project-open svg { transition: translate 220ms ease-out; }
+  .project-spread a:is(:hover, :focus-visible) .project-open svg { translate: 2px -2px; }
+}
+@keyframes pen-stroke {
+  from { transform: rotate(-4deg) scaleX(0); }
+  to { transform: rotate(-4deg) scaleX(1); }
+}
+@media (min-width: 48rem) {
+  .project-spread { align-items: end; }
+  .project-spread > li:nth-child(4n + 1),
+  .project-spread > li:nth-child(4n) { grid-column: span 7; }
+}
+@media (hover: none) {
+  .project-open { opacity: 1; translate: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

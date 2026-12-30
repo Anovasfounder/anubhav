@@ -13,6 +13,7 @@ export function SectionLabel({ kanji, index, children }: Props) {
       <span className="tabular-nums">{index}</span>
       <span aria-hidden="true" className="h-px w-8 bg-border" />
       <span className="font-medium text-foreground">{children}</span>
+      <span aria-hidden="true" className="ml-3 h-px flex-1 bg-gradient-to-r from-border to-transparent" />
     </div>
   );
 }

@@ -33,9 +33,9 @@ export function Work() {
           </h2>
         </div>
 
-        <ul className="mt-16 grid gap-x-6 gap-y-14 md:grid-cols-2">
+        <ul className="project-spread mt-16 grid gap-x-10 gap-y-14 md:grid-cols-12">
           {projects.map((p, i) => (
-            <li key={p.slug} className="reveal">
+            <li key={p.slug} className="reveal md:col-span-5">
               <Link to="/work/$slug" params={{ slug: p.slug }} className="group block rounded-[2rem] outline-offset-8">
                 <div className="grain vignette relative aspect-[16/10] overflow-hidden rounded-[2rem] bg-muted shadow-(--shadow-float)">
                   <img
@@ -46,7 +46,7 @@ export function Work() {
                     height={900}
                     className="size-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
                   />
-                  <span className="glass absolute right-4 bottom-4 z-2 flex translate-y-2 items-center gap-1 rounded-full py-1.5 pr-2.5 pl-3.5 text-[13px] font-medium opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+                  <span className="project-open glass absolute right-4 bottom-4 z-2 flex translate-y-2 items-center gap-1 rounded-full py-1.5 pr-2.5 pl-3.5 text-[13px] font-medium opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
                     Open <ArrowUpRight className="size-3.5" />
                   </span>
                 </div>

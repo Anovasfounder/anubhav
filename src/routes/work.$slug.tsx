@@ -1,3 +1,4 @@
+import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -54,11 +55,14 @@ function ProjectPage() {
   return (
     <main className="px-4 pt-6 pb-24 md:px-6">
       <div className="mx-auto max-w-6xl">
-        <Button asChild variant="glossWhite" size="pill-sm">
-          <Link to="/" hash="work">
-            <ArrowLeft /> All work
-          </Link>
-        </Button>
+        <div className="flex items-center justify-between">
+          <Button asChild variant="glossWhite" size="pill-sm">
+            <Link to="/" hash="work">
+              <ArrowLeft /> All work
+            </Link>
+          </Button>
+          <ThemeToggle />
+        </div>
 
         <div className="grain vignette rise-in relative mt-6 aspect-[16/9] overflow-hidden rounded-[2.5rem] bg-muted shadow-(--shadow-float)">
           <img

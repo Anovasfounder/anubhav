@@ -18,7 +18,7 @@ export function ProjectMark({ project, className = "" }: { project: Project; cla
       aria-hidden="true"
       style={{ background: toneVar(project.tone) }}
       className={`grain grid shrink-0 place-items-center overflow-hidden rounded-[30%] font-display font-bold shadow-[inset_0_1px_0_oklch(1_0_0/45%),inset_0_-6px_10px_-4px_oklch(0.2_0.012_260/25%),0_0_0_1px_var(--hairline)] ${
-        darkTones.has(project.tone) ? "text-primary-foreground" : "text-foreground"
+        darkTones.has(project.tone) ? "text-primary-foreground" : "text-ink"
       } ${className}`}
     >
       <span className="relative z-2">{project.mark}</span>

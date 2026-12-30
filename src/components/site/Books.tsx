@@ -34,7 +34,7 @@ export function Books() {
                       style={{ background: toneVar(b.tone), height: `${b.h}%` }}
                       className={`grain relative flex w-14 cursor-pointer items-center justify-center overflow-hidden rounded-t-md rounded-b-[3px] shadow-[inset_3px_0_4px_-2px_oklch(1_0_0/45%),inset_-6px_0_8px_-4px_oklch(0.2_0.012_260/30%),0_0_0_1px_var(--hairline)] transition-transform duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:-translate-y-3 sm:w-16 ${
                         active ? "-translate-y-6 hover:-translate-y-6" : ""
-                      } ${darkTones.has(b.tone) ? "text-primary-foreground" : "text-foreground"}`}
+                      } ${darkTones.has(b.tone) ? "text-primary-foreground" : "text-ink"}`}
                     >
                       <span
                         aria-hidden="true"

@@ -224,3 +224,8 @@ export const workBySkill: Record<Skill, Record<string, string>> = {
     hanami: "A spring palette, soft grain and a colour grade inspired by painted anime backgrounds.",
   },
 };
+
+export const themeLabels = {
+  light: "Switch to light mode",
+  dark: "Switch to dark mode",
+};

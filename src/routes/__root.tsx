@@ -109,10 +109,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+// Set the theme before the stylesheet paints, including on direct project links.
+const initTheme = `(() => {
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  function syncTheme() {
+    let theme;
+    try { theme = localStorage.getItem("portfolio-theme"); } catch {}
+    document.documentElement.classList.toggle("dark", theme ? theme === "dark" : system.matches);
+  }
+  syncTheme();
+  system.addEventListener("change", syncTheme);
+  window.addEventListener("storage", event => {
+    if (event.key === "portfolio-theme" || event.key === null) syncTheme();
+  });
+})();`;
+
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: initTheme }} />
         <HeadContent />
       </head>
       <body>

@@ -58,10 +58,10 @@ export function Rewind() {
               >
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-[radial-gradient(90%_70%_at_20%_0%,oklch(1_0_0/40%),transparent_60%),radial-gradient(120%_100%_at_50%_50%,transparent_50%,oklch(0.2_0.012_260/28%))]"
+                  className="absolute inset-0 bg-[radial-gradient(90%_70%_at_20%_0%,oklch(1_0_0/17%),transparent_60%),radial-gradient(120%_100%_at_50%_50%,transparent_50%,oklch(0.2_0.012_260/10%))]"
                 />
                 <div
-                  className={`relative z-2 flex items-center justify-between text-[13px] ${onDark ? "text-primary-foreground/80" : "text-foreground/60"}`}
+                  className={`relative z-2 flex items-center justify-between text-[13px] ${onDark ? "text-primary-foreground" : "text-ink"}`}
                 >
                   <span>Side A</span>
                   <span className="tabular-nums">
@@ -70,12 +70,12 @@ export function Rewind() {
                 </div>
                 <div
                   aria-live="polite"
-                  className={`relative z-2 ${onDark ? "text-primary-foreground" : "text-foreground"}`}
+                  className={`relative z-2 ${onDark ? "text-primary-foreground" : "text-ink"}`}
                 >
                   <p className="font-serif text-[clamp(1.35rem,3vw,2.4rem)] leading-[1.02] text-balance">
                     {song.title}
                   </p>
-                  <p className="mt-2 text-[15px] opacity-75">{song.artist}</p>
+                  <p className="mt-2 text-[15px] opacity-95">{song.artist}</p>
                 </div>
               </div>
             </div>

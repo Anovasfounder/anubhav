@@ -1,3 +1,4 @@
+import { ThemeToggle } from "./ThemeToggle";
 import { Button } from "@/components/ui/button";
 
 const links = [
@@ -14,7 +15,10 @@ export function Nav() {
         aria-label="Sections"
         className="glass pointer-events-auto flex items-center gap-1 rounded-full py-1.5 pr-1.5 pl-5"
       >
-        <a href="#top" className="mr-3 flex items-center gap-2 font-display text-[15px] font-bold tracking-tight">
+        <a
+          href="#top"
+          className="mr-3 flex items-center gap-2 font-display text-[15px] font-bold tracking-tight"
+        >
           <span aria-hidden="true" className="gloss-blue size-2.5 rounded-full" />
           anubhav
         </a>
@@ -30,7 +34,8 @@ export function Nav() {
             </li>
           ))}
         </ul>
-        <Button asChild variant="gloss" size="pill-sm" className="ml-2">
+        <ThemeToggle />
+        <Button asChild variant="gloss" size="pill-sm" className="ml-1">
           <a href="#talk">Say hi</a>
         </Button>
       </nav>

@@ -288,27 +288,84 @@
   }
 }
 
-/* Fade and rise as an element scrolls into view */
+/* Only hide offscreen items once the observer is running. */
 @utility reveal {
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      animation: reveal-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 45%;
+  @media (prefers-reduced-motion: no-preference) {
+    &[data-reveal="waiting"]:not(:focus-within) {
+      opacity: 0;
+    }
+
+    &[data-reveal="visible"] {
+      animation: reveal-in 850ms var(--ease-glide) var(--entrance-delay, 0ms) backwards;
     }
   }
+}
+
+:root {
+  --ease-glide: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes reveal-in {
   from {
     opacity: 0;
-    transform: translateY(28px);
-    filter: blur(6px);
+    transform: translateY(36px) scale(0.98);
   }
+}
+
+@keyframes hero-exit {
   to {
-    opacity: 1;
-    transform: none;
-    filter: none;
+    transform: translateY(8svh) scale(0.94);
+    opacity: 0.42;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .hero-content {
+      animation: hero-exit linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90svh;
+    }
+  }
+
+  #work li > a,
+  .craft-cards > .reveal,
+  #rewind ol button,
+  #top a svg,
+  #top a {
+    transition: transform 600ms var(--ease-glide), background-color 300ms ease;
+  }
+
+  .reveal:focus-within {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+
+  #work li > a:focus-visible {
+    transform: translateY(-6px);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    #work li > a:hover,
+    .craft-cards > .reveal:hover {
+      transform: translateY(-7px) scale(1.012);
+    }
+
+    #rewind ol button:hover {
+      transform: translateX(6px);
+    }
+
+    #top a[href="#work"]:hover svg {
+      transform: translateY(3px);
+    }
+
+    #top a[href="#talk"]:hover svg {
+      transform: translate(2px, -2px);
+    }
+
+    #top h1 span:hover > [aria-hidden] {
+      transform: translateY(-0.07em) rotate(-7deg) scale(1.1);
+    }
   }
 }
 

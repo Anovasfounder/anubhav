@@ -44,7 +44,7 @@ export function Hero() {
         className="absolute inset-0 bg-[radial-gradient(60%_45%_at_50%_0%,color-mix(in_oklab,var(--primary-glow)_38%,transparent),transparent),radial-gradient(120%_100%_at_50%_50%,transparent_55%,color-mix(in_oklab,var(--foreground)_9%,transparent))]"
       />
 
-      <div className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center">
+      <div className="hero-content relative mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center">
         <div className="rise-in glass mb-9 inline-flex w-fit items-center gap-2.5 rounded-full px-3.5 py-1.5 text-[13px] text-muted-foreground">
           <span className="relative flex size-2">
             <span className="absolute inset-0 animate-ping rounded-full bg-primary/50" />

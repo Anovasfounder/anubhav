@@ -53,7 +53,7 @@ export function Craft() {
               className="reveal group grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 border-b border-border py-7 md:grid-cols-[3.5rem_minmax(0,1fr)_minmax(0,1fr)] md:py-9"
             >
               <span className="text-[13px] text-muted-foreground tabular-nums">0{i + 1}</span>
-              <h3 className="flex flex-wrap items-baseline gap-x-4 font-display text-[clamp(1.75rem,4.4vw,3.5rem)] leading-none font-bold tracking-[-0.032em] transition-[color,transform] duration-500 group-hover:translate-x-2 group-hover:text-primary">
+              <h3 className="flex flex-wrap items-baseline gap-x-4 font-display text-[clamp(1.75rem,4.4vw,3.5rem)] leading-none font-bold tracking-[-0.032em] transition-[color,translate] duration-500 group-hover:translate-x-2 group-hover:text-primary">
                 {c.name}
                 <span
                   lang="ja"
@@ -71,7 +71,7 @@ export function Craft() {
         </ol>
 
         {/* bento: a few loose pages */}
-        <div className="mt-20 grid gap-4 md:grid-cols-6">
+        <div className="craft-cards mt-20 grid gap-4 md:grid-cols-6">
           <Audience />
 
           <div className="grain vignette reveal relative flex min-h-64 flex-col justify-between overflow-hidden rounded-[2rem] bg-primary p-7 text-primary-foreground md:col-span-2">

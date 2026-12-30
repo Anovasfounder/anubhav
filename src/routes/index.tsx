@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Books } from "@/components/site/Books";
 import { Craft } from "@/components/site/Craft";
@@ -27,10 +28,46 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const main = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!main.current || !("IntersectionObserver" in window)) return;
+
+    // Leave restored positions and deep links visible on the first observation.
+    const observer = new IntersectionObserver((entries) => {
+      let delay = 0;
+      for (const entry of entries) {
+        const element = entry.target as HTMLElement;
+        if (!entry.isIntersecting) {
+          if (entry.boundingClientRect.top >= window.innerHeight) {
+            element.dataset.reveal = "waiting";
+          }
+          continue;
+        }
+        observer.unobserve(element);
+        if (element.dataset.reveal === "waiting") {
+          element.style.setProperty("--entrance-delay", `${delay}ms`);
+          element.dataset.reveal = "visible";
+          delay = Math.min(delay + 85, 255);
+        }
+      }
+    });
+
+    const items = main.current.querySelectorAll<HTMLElement>(".reveal");
+    items.forEach((item) => observer.observe(item));
+    return () => {
+      observer.disconnect();
+      items.forEach((item) => {
+        delete item.dataset.reveal;
+        item.style.removeProperty("--entrance-delay");
+      });
+    };
+  }, []);
+
   return (
     <>
       <Nav />
-      <main>
+      <main ref={main}>
         <Hero />
         <Craft />
         {/* a blank page, on purpose */}

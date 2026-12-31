@@ -67,23 +67,25 @@ function Index() {
   return (
     <>
       <Nav />
-      <main ref={main}>
-        <Hero />
-        <Craft />
-        {/* a blank page, on purpose */}
-        <section aria-label="A pause" className="grid place-items-center px-6 py-32 md:py-48">
-          <p className="reveal max-w-md text-center font-serif text-[clamp(1.5rem,2.4vw,2rem)] leading-snug text-muted-foreground">
-            This space is empty on purpose.
-            <br />
-            <span className="text-foreground">Take a breath. Then the work.</span>
-          </p>
-        </section>
-        <Work />
-        <Rewind />
-        <Books />
-        <Talk />
-      </main>
-      <Footer />
+      <div className="portfolio-frame">
+        <main ref={main}>
+          <Hero />
+          <Craft />
+          {/* a blank page, on purpose */}
+          <section aria-label="A pause" className="grid place-items-center px-5 py-12 md:py-20">
+            <p className="reveal max-w-md text-center font-serif text-[clamp(1.25rem,2vw,1.7rem)] leading-snug text-muted-foreground">
+              This space is empty on purpose.
+              <br />
+              <span className="text-foreground">Take a breath. Then the work.</span>
+            </p>
+          </section>
+          <Work />
+          <Rewind />
+          <Books />
+          <Talk />
+        </main>
+        <Footer />
+      </div>
     </>
   );
 }

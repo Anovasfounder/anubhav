@@ -134,7 +134,6 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
-        <div aria-hidden="true" className="grain-overlay" />
         <Scripts />
       </body>
     </html>

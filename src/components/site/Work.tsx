@@ -153,20 +153,20 @@ function SkillFolder({ skill }: { skill: (typeof crafts)[number] }) {
 
 export function Work() {
   return (
-    <section id="work" className="scroll-mt-24 px-6 py-28 md:py-40">
+    <section id="work" className="chapter">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-5xl">
           <SectionLabel kanji="作" index="02">
             {workCopy.label}
           </SectionLabel>
-          <h2 className="reveal mt-8 font-display text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.08] font-bold tracking-[-0.03em] text-balance">
+          <h2 className="reveal mt-8 font-display text-[clamp(1.55rem,3vw,2.4rem)] leading-[1.08] font-bold tracking-[-0.03em] text-balance">
             {workCopy.heading}{" "}
             <em className="font-serif text-[1.1em] font-normal tracking-[-0.01em] text-muted-foreground">
               {workCopy.accent}
             </em>
           </h2>
         </div>
-        <ul className="mt-20 flex flex-wrap justify-center gap-x-6 gap-y-14 [&>li]:w-[calc(50%-0.75rem)] sm:[&>li]:w-[calc(33.33%-1rem)] lg:[&>li]:w-[calc(20%-1.2rem)]">
+        <ul className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-14 [&>li]:w-[calc(50%-0.75rem)] sm:[&>li]:w-[calc(33.33%-1rem)] lg:[&>li]:w-[calc(20%-1.2rem)]">
           {crafts.map((skill) => (
             <SkillFolder key={skill.name} skill={skill} />
           ))}

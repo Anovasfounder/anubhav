@@ -6,17 +6,21 @@ function Audience() {
   const [active, setActive] = useState<(typeof audiences)[number]["id"]>("agencies");
   const current = audiences.find((a) => a.id === active) ?? audiences[0];
   return (
-    <div className="surface reveal flex flex-col justify-between gap-10 rounded-[2rem] p-7 md:col-span-4 md:p-9">
+    <div className="surface reveal flex flex-col justify-between gap-6 rounded-3xl p-4 md:col-span-4 md:p-9">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <p className="text-[13px] text-muted-foreground">Who I make things for</p>
-        <div role="group" aria-label="Who I make things for" className="flex rounded-full bg-muted p-1">
+        <div
+          role="group"
+          aria-label="Who I make things for"
+          className="flex rounded-full bg-muted p-1"
+        >
           {audiences.map((a) => (
             <button
               key={a.id}
               type="button"
               aria-pressed={a.id === active}
               onClick={() => setActive(a.id)}
-              className={`cursor-pointer rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-all ${
+              className={`cursor-pointer rounded-full px-2 py-1.5 text-xs sm:px-3.5 font-medium transition-all ${
                 a.id === active ? "gloss-white" : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -25,7 +29,10 @@ function Audience() {
           ))}
         </div>
       </div>
-      <p key={current.id} className="rise-in font-serif text-[clamp(1.6rem,2.6vw,2.25rem)] leading-[1.15] text-balance">
+      <p
+        key={current.id}
+        className="rise-in font-serif text-[clamp(1.3rem,2.2vw,1.9rem)] leading-[1.15] text-balance"
+      >
         {current.line}
       </p>
     </div>
@@ -34,26 +41,26 @@ function Audience() {
 
 export function Craft() {
   return (
-    <section id="craft" className="scroll-mt-24 px-6 py-28 md:py-40">
+    <section id="craft" className="chapter">
       <div className="mx-auto max-w-5xl">
         <SectionLabel kanji="技" index="01">
           What I'm good at
         </SectionLabel>
-        <h2 className="reveal mt-8 max-w-2xl font-display text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.08] font-bold tracking-[-0.03em] text-balance">
+        <h2 className="reveal mt-5 max-w-2xl font-display text-[clamp(1.55rem,3vw,2.4rem)] leading-[1.08] font-bold tracking-[-0.03em] text-balance">
           Five things I'd keep doing{" "}
           <em className="font-serif text-[1.1em] font-normal tracking-[-0.01em] text-muted-foreground">
             even if nobody paid me.
           </em>
         </h2>
 
-        <ol className="mt-16 border-t border-border">
+        <ol className="mt-9 border-t border-border">
           {crafts.map((c, i) => (
             <li
               key={c.name}
-              className="reveal group grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 border-b border-border py-7 md:grid-cols-[3.5rem_minmax(0,1fr)_minmax(0,1fr)] md:py-9"
+              className="reveal group grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 border-b border-border py-4 md:grid-cols-[3.5rem_minmax(0,1fr)_minmax(0,1fr)] md:py-5"
             >
               <span className="text-[13px] text-muted-foreground tabular-nums">0{i + 1}</span>
-              <h3 className="flex flex-wrap items-baseline gap-x-4 font-display text-[clamp(1.75rem,4.4vw,3.5rem)] leading-none font-bold tracking-[-0.032em] transition-[color,translate] duration-500 group-hover:translate-x-2 group-hover:text-primary">
+              <h3 className="flex flex-wrap items-baseline gap-x-4 font-display text-[clamp(1.4rem,3.2vw,2.45rem)] leading-none font-bold tracking-[-0.032em] transition-[color,translate] duration-500 group-hover:translate-x-2 group-hover:text-primary">
                 {c.name}
                 <span
                   lang="ja"
@@ -71,7 +78,7 @@ export function Craft() {
         </ol>
 
         {/* bento: a few loose pages */}
-        <div className="craft-cards mt-20 grid gap-4 md:grid-cols-6">
+        <div className="craft-cards mt-10 grid gap-4 md:grid-cols-6">
           <Audience />
 
           <div className="grain vignette reveal relative flex min-h-64 flex-col justify-between overflow-hidden rounded-[2rem] bg-primary p-7 text-primary-foreground md:col-span-2">

@@ -299,7 +299,13 @@ export const themeLabels = {
 
 export const navigation = {
   label: "Sections",
-  menu: "Toggle navigation",
+  menu: "More sections",
+  more: "More",
+  dock: [
+    { id: "top", label: "Home" },
+    { id: "work", label: "Work" },
+    { id: "talk", label: "Say hi" },
+  ] as const,
   contact: "Say hi",
   links: [
     { href: "#companies", label: "Companies" },

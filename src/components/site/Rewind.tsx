@@ -11,19 +11,19 @@ export function Rewind() {
   const onDark = darkTones.has(song.tone);
 
   return (
-    <section id="rewind" className="scroll-mt-24 overflow-x-clip px-6 py-28 md:py-40">
+    <section id="rewind" className="chapter">
       <div className="mx-auto max-w-5xl">
         <SectionLabel kanji="音" index="03">
           On rewind
         </SectionLabel>
-        <h2 className="reveal mt-8 max-w-2xl font-display text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.08] font-bold tracking-[-0.03em] text-balance">
+        <h2 className="reveal mt-5 max-w-2xl font-display text-[clamp(1.55rem,3vw,2.4rem)] leading-[1.08] font-bold tracking-[-0.03em] text-balance">
           The songs that were playing{" "}
           <em className="font-serif text-[1.1em] font-normal tracking-[-0.01em] text-muted-foreground">
             while all of this got made.
           </em>
         </h2>
 
-        <div className="mt-16 grid items-center gap-14 md:grid-cols-2 md:gap-8">
+        <div className="mt-9 grid items-center gap-14 md:grid-cols-2 md:gap-8">
           <div
             className="record-deck reveal"
             style={{

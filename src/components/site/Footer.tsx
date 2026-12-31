@@ -31,9 +31,9 @@ export function SocialLinks({ compact = false }) {
               rel="noreferrer"
               aria-label={s.label}
               data-social={s.id}
-              className={`social-glass grid place-items-center rounded-full ${compact ? "size-9" : "size-12"}`}
+              className={`social-glass grid place-items-center rounded-full ${compact ? "size-8" : "size-10"}`}
             >
-              <Icon className="size-[18px]" />
+              <Icon className="size-4" />
             </a>
           </li>
         );
@@ -44,12 +44,12 @@ export function SocialLinks({ compact = false }) {
 
 export function Footer() {
   return (
-    <footer className="relative isolate overflow-clip px-6 pt-16 pb-12">
+    <footer className="relative isolate overflow-clip px-4 pt-10 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-12">
       <img src={train} alt="" loading="lazy" width={960} height={320} className="footer-train" />
       <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
         <SocialLinks />
 
-        <p className="mt-16 font-display text-[clamp(4rem,17vw,13rem)] leading-[0.85] font-bold tracking-[-0.07em] text-foreground/[0.06] select-none">
+        <p className="mt-10 font-display text-[clamp(3.5rem,14vw,10rem)] leading-[0.85] font-bold tracking-[-0.07em] text-foreground/[0.06] select-none">
           anubhav
         </p>
         <p

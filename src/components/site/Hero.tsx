@@ -23,7 +23,7 @@ function LocalTime() {
 function Cover() {
   const [index, setIndex] = useState(0);
   return (
-    <div className="relative isolate h-[clamp(15rem,26vw,20rem)] overflow-hidden rounded-3xl bg-muted">
+    <div className="relative isolate h-[clamp(10.5rem,26vw,16rem)] overflow-hidden rounded-2xl bg-muted">
       {profile.covers.map(({ image }, i) => (
         <img
           key={image}
@@ -34,7 +34,7 @@ function Cover() {
         />
       ))}
       <div className="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-black/20" />
-      <div className="absolute right-4 bottom-4 flex rounded-full bg-black/45 px-1.5 backdrop-blur-md">
+      <div className="absolute right-3 bottom-3 flex rounded-full bg-black/60 px-1">
         {profile.covers.map(({ label }, i) => (
           <button
             key={label}
@@ -54,12 +54,12 @@ function Cover() {
 
 export function Hero() {
   return (
-    <div id="top" className="mx-auto max-w-[64rem] px-3 pt-3 sm:px-6 sm:pt-5">
-      <section aria-labelledby="profile-name">
+    <>
+      <section id="top" className="p-2 pb-0 md:p-3 md:pb-0" aria-labelledby="profile-name">
         <Cover />
         <div className="relative mx-2 sm:mx-5">
           <div className="flex items-center justify-between gap-2">
-            <div className="-mt-14 size-28 shrink-0 rounded-full bg-background p-1.5 sm:-mt-16 sm:size-36">
+            <div className="-mt-11 size-[5.5rem] shrink-0 rounded-full bg-background p-1.5 sm:-mt-14 sm:size-28">
               {profile.portrait ? (
                 <img
                   className="size-full rounded-full object-cover"
@@ -69,7 +69,7 @@ export function Hero() {
               ) : (
                 <span
                   aria-hidden="true"
-                  className="gloss-blue grid size-full place-items-center rounded-full pr-2 font-serif text-7xl italic sm:text-8xl"
+                  className="gloss-blue grid size-full place-items-center rounded-full pr-2 font-serif text-5xl italic sm:text-7xl"
                 >
                   {owner.name[0]}
                 </span>
@@ -85,23 +85,26 @@ export function Hero() {
           </div>
           <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h1 id="profile-name" className="font-serif text-5xl tracking-tight sm:text-6xl">
+              <h1
+                id="profile-name"
+                className="font-serif text-[2.5rem] leading-none tracking-tight sm:text-5xl"
+              >
                 {owner.name}
               </h1>
-              <p className="mt-2 text-base text-muted-foreground sm:text-lg">{profile.role}</p>
+              <p className="mt-1.5 text-sm text-muted-foreground sm:text-base">{profile.role}</p>
             </div>
-            <div className="-ml-1.5 flex flex-wrap items-center gap-2 sm:gap-4">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-4">
               <SocialLinks compact />
               <a
                 href="#work"
-                className="gloss-blue flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium"
+                className="gloss-blue flex items-center gap-2 rounded-full px-3 py-2 text-[13px] font-medium"
               >
                 {profile.work} <ArrowDown size={15} />
               </a>
             </div>
           </div>
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-y py-5">
-            <p className="max-w-xl text-base leading-relaxed sm:text-lg">{profile.intro}</p>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t py-4">
+            <p className="max-w-xl text-[15px] leading-relaxed sm:text-base">{profile.intro}</p>
             <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
               <MapPin size={15} />
               {owner.place} · <LocalTime />
@@ -109,20 +112,26 @@ export function Hero() {
           </div>
         </div>
       </section>
-      <section id="companies" className="mx-2 mt-9 scroll-mt-24 sm:mx-5">
-        <h2 className="font-display text-2xl font-semibold tracking-tight">{profile.companies}</h2>
-        <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+      <section id="companies" className="chapter">
+        <h2 className="font-display text-xl font-semibold tracking-tight">{profile.companies}</h2>
+        <ul className="mt-4 grid grid-cols-2 overflow-hidden rounded-xl border border-border bg-card/50">
           {projects.map((project) => (
-            <li key={project.slug} className="surface flex items-center gap-3 rounded-2xl p-4">
-              <ProjectMark project={project} className="size-11 text-xl" />
-              <span>
-                <strong className="font-semibold">{project.company}</strong>
-                <span className="block text-[13px] text-muted-foreground">{project.role}</span>
+            <li
+              key={project.slug}
+              className="grid grid-cols-[auto_1fr] content-start items-center gap-x-2 gap-y-1.5 p-3 text-sm odd:border-r [&:nth-child(n+3)]:border-t sm:gap-x-3 sm:gap-y-0 sm:p-4"
+            >
+              <ProjectMark
+                project={project}
+                className="size-7 text-sm sm:row-span-2 sm:size-9 sm:text-lg"
+              />
+              <strong className="font-semibold">{project.company}</strong>
+              <span className="col-span-2 text-xs text-muted-foreground sm:col-span-1 sm:text-[13px]">
+                {project.role}
               </span>
             </li>
           ))}
         </ul>
       </section>
-    </div>
+    </>
   );
 }

@@ -34,9 +34,9 @@ export function Talk() {
   };
 
   return (
-    <section id="talk" className="scroll-mt-24 px-4 py-20 md:px-6 md:py-28">
+    <section id="talk" className="chapter">
       <div className="mx-auto max-w-6xl">
-        <div className="grain vignette reveal relative overflow-hidden rounded-[2.5rem] bg-primary px-6 py-20 text-primary-foreground shadow-(--shadow-float) md:px-16 md:py-32">
+        <div className="grain vignette reveal relative overflow-hidden rounded-[2.5rem] bg-primary px-4 py-12 text-primary-foreground shadow-(--shadow-float) md:px-12 md:py-20">
           <img
             src={sky}
             alt=""
@@ -51,7 +51,7 @@ export function Talk() {
                 Book a call
               </SectionLabel>
             </div>
-            <h2 className="mt-10 font-display text-[clamp(2.1rem,5vw,4rem)] leading-[1.02] font-bold tracking-[-0.032em] text-balance">
+            <h2 className="mt-10 font-display text-[clamp(1.7rem,4vw,3rem)] leading-[1.02] font-bold tracking-[-0.032em] text-balance">
               Got something in your head?{" "}
               <em className="font-serif text-[1.12em] font-normal tracking-[-0.01em]">
                 Tell me about it.

@@ -206,17 +206,6 @@ html.dark {
   }
 }
 
-/* Film grain laid over the whole page */
-@utility grain-overlay {
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  background-image: var(--noise);
-  opacity: 0.085;
-  mix-blend-mode: multiply;
-}
-
 /* Grain inside a surface (needs position: relative + overflow hidden) */
 @utility grain {
   position: relative;
@@ -348,22 +337,7 @@ html.dark {
   }
 }
 
-@keyframes hero-exit {
-  to {
-    transform: translateY(8svh) scale(0.94);
-    opacity: 0.42;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
-    .hero-content {
-      animation: hero-exit linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 90svh;
-    }
-  }
-
   .craft-cards > .reveal,
   #rewind ol button,
   #top a svg,
@@ -403,12 +377,10 @@ html.dark {
   from {
     opacity: 0;
     transform: translateY(18px);
-    filter: blur(8px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 }
 
@@ -552,47 +524,6 @@ html.dark {
     background: var(--muted);
   }
 }
-/* Keep each chapter flat while reading. Anchor the tilt to its visible edge. */
-@keyframes chapter-entry {
-  from {
-    transform: perspective(1200px) translateY(5svh) rotateX(-4deg) scale(0.94);
-    opacity: 0.5;
-  }
-  to {
-    transform: perspective(1200px) translateY(0) rotateX(0) scale(1);
-    opacity: 1;
-  }
-}
-
-@keyframes chapter-exit {
-  from {
-    transform-origin: bottom;
-    transform: perspective(1200px) translateY(0) rotateX(0) scale(1);
-    opacity: 1;
-  }
-  to {
-    transform-origin: bottom;
-    transform: perspective(1200px) translateY(8svh) rotateX(4deg) scale(0.94);
-    opacity: 0.42;
-  }
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    main > section:not(#top),
-    main + footer {
-      transform-origin: top;
-      animation:
-        chapter-entry linear backwards,
-        chapter-exit linear forwards;
-      animation-timeline: view(), view();
-      animation-range:
-        entry 0% entry 80%,
-        exit 12% exit 100%;
-    }
-  }
-}
-
 .draft-button {
   display: grid;
   place-items: center;
@@ -828,24 +759,6 @@ button.draft-button {
   }
 }
 
-.liquid-nav {
-  &.glass {
-    background:
-      radial-gradient(130px 42px at var(--shine, 26%) -12%, oklch(1 0 0 / 54%), transparent),
-      linear-gradient(176deg, oklch(1 0 0 / 23%), transparent 50%, oklch(1 0 0 / 8%)),
-      color-mix(in oklab, var(--background) 64%, transparent);
-    backdrop-filter: blur(22px) saturate(185%);
-    box-shadow:
-      inset 0 1px 1px oklch(1 0 0 / 85%),
-      inset 0 -1px 1px oklch(1 0 0 / 40%),
-      inset 2px 0 4px oklch(1 0 0 / 24%),
-      inset -2px 0 4px oklch(1 0 0 / 20%),
-      inset 0 -5px 12px oklch(1 0 0 / 8%),
-      0 0 0 1px var(--hairline),
-      0 8px 26px oklch(0 0 0 / 20%);
-  }
-}
-
 /* A shallow textured lens with a moving reflection, shared by action controls. */
 @utility polished {
   position: relative;
@@ -917,46 +830,6 @@ a > .gloss-blue {
   &[data-social="dribbble"] { --social: oklch(0.59 0.23 352); }
 }
 
-.liquid-nav::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border-radius: inherit;
-  background: var(--noise);
-  opacity: .1;
-  mix-blend-mode: overlay;
-  box-shadow: inset 0 0 8px oklch(1 0 0 / 75%);
-}
-
-@utility nav-lens {
-  position: relative;
-  isolation: isolate;
-  transition: color 240ms ease, transform 350ms var(--ease-glide);
-  &::before {
-    content: "";
-    position: absolute;
-    inset: -2px 0;
-    z-index: -1;
-    border-radius: inherit;
-    background:
-      radial-gradient(ellipse at 95% 15%, oklch(0.8 0.15 210 / 40%), transparent 28%),
-      linear-gradient(150deg, oklch(1 0 0 / 30%), transparent 55%, oklch(0.65 0.18 250 / 18%));
-    box-shadow:
-      inset 1px 1px 1px oklch(1 0 0 / 90%),
-      inset -1px -1px 1px oklch(0.85 0.08 230 / 80%),
-      inset 1px -3px 5px oklch(0.5 0.2 275 / 30%),
-      0 3px 9px oklch(0 0 0 / 16%);
-    opacity: 0;
-    transform: scale(.74);
-    transition: opacity 200ms ease, transform 360ms var(--ease-glide);
-  }
-  &:is(:hover,:focus-visible) {
-    transform: scale(1.06);
-    &::before { opacity: 1; transform: scale(1); }
-  }
-}
-
 @utility theme-toggle {
   @apply polished;
   color: oklch(0.99 0.02 94);
@@ -995,4 +868,77 @@ html[data-theme-wipe] {
 @keyframes theme-wipe {
   from { clip-path: circle(0 at var(--wipe-origin)); }
   to { clip-path: circle(var(--wipe-radius) at var(--wipe-origin)); }
+}
+
+/* Stationary highlights keep the navigation independent of the scrolling content. */
+@utility liquid-nav {
+  background:
+    linear-gradient(175deg, oklch(1 0 0 / 13%), transparent 55%),
+    color-mix(in oklab, var(--card) 96%, transparent);
+  box-shadow:
+    inset 0 1px 1px oklch(1 0 0 / 52%),
+    inset 0 0 0 1px var(--border),
+    0 3px 14px oklch(0 0 0 / 17%);
+}
+
+@utility dock-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  height: 44px;
+  min-width: 44px;
+  cursor: pointer;
+  border-radius: 999px;
+  font-size: .8125rem;
+  font-weight: 600;
+  background: linear-gradient(var(--secondary), var(--card));
+  box-shadow:
+    inset 0 1px 1px oklch(1 0 0 / 32%),
+    0 1px 3px oklch(0 0 0 / 22%);
+  transition: transform 160ms ease;
+  &:active { transform: scale(.95); }
+  &:is([aria-current], [data-selected="true"]) {
+    width: 5.5rem;
+    color: var(--background);
+    background: var(--foreground);
+  }
+  & svg { fill: color-mix(in oklab, currentColor 18%, transparent); }
+  @media (width < 21rem) {
+    &:is([aria-current], [data-selected="true"]) { width: 4.875rem; }
+  }
+}
+
+@utility chapter {
+  scroll-margin-top: 0.75rem;
+  padding: 1.75rem 1rem;
+  @media (width >= 48rem) {
+    scroll-margin-top: 5rem;
+    padding: 3rem 2rem;
+  }
+}
+
+.portfolio-frame {
+  --rule: color-mix(in oklab, var(--foreground) 14%, transparent);
+  width: min(58rem, 100% - 1.5rem);
+  margin-inline: auto;
+  border-inline: 1px solid var(--rule);
+
+  & main > section, & footer {
+    position: relative;
+  }
+
+  & main > section::before, & footer::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    inset-inline: -11px;
+    height: 1px;
+    background: var(--rule);
+  }
+}
+
+@media (width < 48rem) {
+  html { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
 }

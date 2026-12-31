@@ -85,7 +85,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "The diary of Anubhav — product designer and developer." },
       { name: "author", content: "Anubhav" },
       { property: "og:title", content: "Anubhav — Designer & Developer" },
-      { property: "og:description", content: "The diary of Anubhav — product designer and developer." },
+      {
+        property: "og:description",
+        content: "The diary of Anubhav — product designer and developer.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -114,7 +117,7 @@ const initTheme = `(() => {
   function syncTheme() {
     let theme;
     try { theme = localStorage.getItem("portfolio-theme"); } catch {}
-    document.documentElement.classList.toggle("dark", theme === "dark");
+    document.documentElement.classList.toggle("dark", theme !== "light");
   }
   syncTheme();
   window.addEventListener("storage", event => {

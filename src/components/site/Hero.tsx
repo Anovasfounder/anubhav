@@ -1,18 +1,8 @@
 import { useEffect, useState } from "react";
-import { ArrowDown, ArrowUpRight, PenTool, Scissors, Terminal } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { owner, portfolioControls, projects } from "@/content/site";
-
-function Chip({ children, blue = false }: { children: React.ReactNode; blue?: boolean }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={`${blue ? "gloss-blue" : "gloss-white"} mr-[0.14em] inline-grid size-[0.82em] translate-y-[0.08em] place-items-center rounded-[0.24em] align-baseline [&_svg]:size-[0.46em]`}
-    >
-      {children}
-    </span>
-  );
-}
+import { ArrowDown, MapPin } from "lucide-react";
+import { owner, profile, projects } from "@/content/site";
+import { SocialLinks } from "./Footer";
+import { ProjectMark } from "./Work";
 
 function LocalTime() {
   const [time, setTime] = useState<string | null>(null);
@@ -30,105 +20,109 @@ function LocalTime() {
   return <span className="tabular-nums">{time ?? "––:––"}</span>;
 }
 
+function Cover() {
+  const [index, setIndex] = useState(0);
+  return (
+    <div className="relative isolate h-[clamp(15rem,26vw,20rem)] overflow-hidden rounded-3xl bg-muted">
+      {profile.covers.map(({ image }, i) => (
+        <img
+          key={image}
+          src={image}
+          alt=""
+          fetchPriority={i === 0 ? "high" : "low"}
+          className={`absolute inset-0 size-full object-cover object-[66%_center] transition-opacity duration-700 ${index === i ? "opacity-100" : "opacity-0"}`}
+        />
+      ))}
+      <div className="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-black/20" />
+      <div className="absolute right-4 bottom-4 flex rounded-full bg-black/45 px-1.5 backdrop-blur-md">
+        {profile.covers.map(({ label }, i) => (
+          <button
+            key={label}
+            type="button"
+            aria-label={label}
+            aria-pressed={index === i}
+            onClick={() => setIndex(i)}
+            className="group grid h-8 min-w-6 cursor-pointer place-items-center px-1.5"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-white/60 transition-all group-hover:bg-white group-aria-pressed:w-5 group-aria-pressed:bg-white" />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function Hero() {
   return (
-    <section
-      id="top"
-      className="relative flex min-h-svh flex-col overflow-hidden px-6 pt-28 pb-10 md:pt-36"
-    >
-      {/* dot grid, fading out from the centre */}
-      <div
-        aria-hidden="true"
-        className="dot-grid absolute inset-0 [mask-image:radial-gradient(75%_60%_at_50%_45%,black,transparent)]"
-      />
-      {/* soft blue breath at the top, vignette at the edges */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(60%_45%_at_50%_0%,color-mix(in_oklab,var(--primary-glow)_38%,transparent),transparent),radial-gradient(120%_100%_at_50%_50%,transparent_55%,color-mix(in_oklab,var(--foreground)_9%,transparent))]"
-      />
-
-      <div className="hero-content relative mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center">
-        <div className="rise-in glass mb-9 inline-flex w-fit items-center gap-2.5 rounded-full px-3.5 py-1.5 text-[13px] text-muted-foreground">
-          <span className="relative flex size-2">
-            <span className="absolute inset-0 animate-ping rounded-full bg-primary/50" />
-            <span className="relative size-2 rounded-full bg-primary" />
-          </span>
-          Open for new work
-          <span aria-hidden="true" className="font-serif text-foreground">
-            序
-          </span>
-        </div>
-
-        <h1 className="rise-in font-display text-[clamp(2.5rem,6.4vw,5.5rem)] leading-[1.02] font-bold tracking-[-0.035em] text-balance [animation-delay:120ms]">
-          {owner.name}{" "}
-          <span className="whitespace-nowrap">
-            <Chip>
-              <PenTool />
-            </Chip>
-            designs,
-          </span>{" "}
-          <span className="whitespace-nowrap">
-            <Chip blue>
-              <Terminal />
-            </Chip>
-            codes
-          </span>{" "}
-          and{" "}
-          <span className="whitespace-nowrap">
-            <Chip>
-              <Scissors />
-            </Chip>
-            edits
-          </span>{" "}
-          things you can{" "}
-          <em className="pr-[0.06em] font-serif text-[1.12em] font-normal tracking-[-0.02em] text-primary">
-            feel.
-          </em>
-        </h1>
-
-        <div className="mt-8 flex flex-col gap-10 md:flex-row md:items-center md:justify-between">
-          <div className="max-w-xl">
-            <p className="rise-in text-[17px] leading-relaxed text-muted-foreground [animation-delay:240ms]">
-              Product designer and developer. This isn't really a portfolio — it's a diary. The
-              work, the songs on repeat, the books on my shelf. All of it.
-            </p>
-
-            <div className="rise-in mt-8 flex flex-wrap items-center gap-3 [animation-delay:360ms]">
-              <Button asChild variant="gloss" size="pill">
-                <a href="#work">
-                  See the work <ArrowDown />
-                </a>
-              </Button>
-              <Button asChild variant="glossWhite" size="pill">
-                <a href="#talk">
-                  Book a call <ArrowUpRight />
-                </a>
-              </Button>
+    <div id="top" className="mx-auto max-w-[64rem] px-3 pt-3 sm:px-6 sm:pt-5">
+      <section aria-labelledby="profile-name">
+        <Cover />
+        <div className="relative mx-2 sm:mx-5">
+          <div className="flex items-center justify-between gap-2">
+            <div className="-mt-14 size-28 shrink-0 rounded-full bg-background p-1.5 sm:-mt-16 sm:size-36">
+              {profile.portrait ? (
+                <img
+                  className="size-full rounded-full object-cover"
+                  src={profile.portrait}
+                  alt=""
+                />
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className="gloss-blue grid size-full place-items-center rounded-full pr-2 font-serif text-7xl italic sm:text-8xl"
+                >
+                  {owner.name[0]}
+                </span>
+              )}
+            </div>
+            <a
+              href="#talk"
+              className="flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground sm:text-sm"
+            >
+              <span className="size-2 rounded-full bg-emerald-400 ring-4 ring-emerald-400/15" />
+              {profile.status}
+            </a>
+          </div>
+          <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h1 id="profile-name" className="font-serif text-5xl tracking-tight sm:text-6xl">
+                {owner.name}
+              </h1>
+              <p className="mt-2 text-base text-muted-foreground sm:text-lg">{profile.role}</p>
+            </div>
+            <div className="-ml-1.5 flex flex-wrap items-center gap-2 sm:gap-4">
+              <SocialLinks compact />
+              <a
+                href="#work"
+                className="gloss-blue flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium"
+              >
+                {profile.work} <ArrowDown size={15} />
+              </a>
             </div>
           </div>
-          <a
-            href="#work"
-            className="work-folder rise-in self-center rounded-3xl outline-offset-8 [animation-delay:420ms]"
-          >
-            <span className="folder-back" aria-hidden="true" />
-            {projects.slice(-3).map((project) => (
-              <img key={project.slug} className="folder-cover" src={project.image} alt="" />
-            ))}
-            <span className="folder-front">
-              <strong>{portfolioControls.folder}</strong>
-              <span className="text-[13px]">{portfolioControls.count}</span>
-              <ArrowDown aria-hidden="true" className="absolute right-5 bottom-5 size-5" />
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-y py-5">
+            <p className="max-w-xl text-base leading-relaxed sm:text-lg">{profile.intro}</p>
+            <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
+              <MapPin size={15} />
+              {owner.place} · <LocalTime />
             </span>
-          </a>
+          </div>
         </div>
-      </div>
-
-      <div className="relative mx-auto mt-16 flex w-full max-w-5xl items-end justify-between text-[13px] text-muted-foreground">
-        <p>
-          {owner.place} · <LocalTime /> right now
-        </p>
-        <p className="hidden sm:block">Scroll slowly. It's a short book.</p>
-      </div>
-    </section>
+      </section>
+      <section id="companies" className="mx-2 mt-9 scroll-mt-24 sm:mx-5">
+        <h2 className="font-display text-2xl font-semibold tracking-tight">{profile.companies}</h2>
+        <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+          {projects.map((project) => (
+            <li key={project.slug} className="surface flex items-center gap-3 rounded-2xl p-4">
+              <ProjectMark project={project} className="size-11 text-xl" />
+              <span>
+                <strong className="font-semibold">{project.company}</strong>
+                <span className="block text-[13px] text-muted-foreground">{project.role}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
   );
 }

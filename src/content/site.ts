@@ -1,3 +1,5 @@
+import train from "@/assets/footer-train.jpg";
+import sky from "@/assets/sky.jpg";
 import lumen from "@/assets/work-lumen.jpg";
 import kumo from "@/assets/work-kumo.jpg";
 import orbit from "@/assets/work-orbit.jpg";
@@ -150,23 +152,87 @@ export const projects: readonly Project[] = [
 
 export const songs = [
   { title: "Nights", artist: "Frank Ocean", note: "for the 2 a.m. builds", tone: "sand" },
-  { title: "Merry-Go-Round of Life", artist: "Joe Hisaishi", note: "when I need to feel small", tone: "sky" },
+  {
+    title: "Merry-Go-Round of Life",
+    artist: "Joe Hisaishi",
+    note: "when I need to feel small",
+    tone: "sky",
+  },
   { title: "Husn", artist: "Anuv Jain", note: "on loop, no reason", tone: "blush" },
   { title: "Space Song", artist: "Beach House", note: "for long exports", tone: "cobalt" },
   { title: "Kun Faya Kun", artist: "A. R. Rahman", note: "when nothing is working", tone: "sage" },
-  { title: "Sunflower", artist: "Rex Orange County", note: "first coffee, first commit", tone: "paper" },
+  {
+    title: "Sunflower",
+    artist: "Rex Orange County",
+    note: "first coffee, first commit",
+    tone: "paper",
+  },
 ] as const satisfies readonly { title: string; artist: string; note: string; tone: Tone }[];
 
 export const books = [
-  { title: "Steal Like an Artist", author: "Austin Kleon", note: "Permission to copy, remix and call it mine.", tone: "ink", h: 86 },
-  { title: "The Design of Everyday Things", author: "Don Norman", note: "Now I can't unsee bad doors.", tone: "sand", h: 100 },
-  { title: "Creative Selection", author: "Ken Kocienda", note: "How Apple actually decides. Demos, not decks.", tone: "paper", h: 92 },
-  { title: "Ikigai", author: "García & Miralles", note: "A reason to get up. Mine is making things.", tone: "sky", h: 78 },
-  { title: "Atomic Habits", author: "James Clear", note: "One percent better, most days.", tone: "blush", h: 94 },
-  { title: "Zero to One", author: "Peter Thiel", note: "Build the thing nobody is building.", tone: "cobalt", h: 88 },
-  { title: "Show Your Work!", author: "Austin Kleon", note: "The reason this page exists.", tone: "sage", h: 82 },
-  { title: "The Almanack of Naval Ravikant", author: "Eric Jorgenson", note: "Read twice. Underlined most of it.", tone: "ink", h: 96 },
-] as const satisfies readonly { title: string; author: string; note: string; tone: Tone; h: number }[];
+  {
+    title: "Steal Like an Artist",
+    author: "Austin Kleon",
+    note: "Permission to copy, remix and call it mine.",
+    tone: "ink",
+    h: 86,
+  },
+  {
+    title: "The Design of Everyday Things",
+    author: "Don Norman",
+    note: "Now I can't unsee bad doors.",
+    tone: "sand",
+    h: 100,
+  },
+  {
+    title: "Creative Selection",
+    author: "Ken Kocienda",
+    note: "How Apple actually decides. Demos, not decks.",
+    tone: "paper",
+    h: 92,
+  },
+  {
+    title: "Ikigai",
+    author: "García & Miralles",
+    note: "A reason to get up. Mine is making things.",
+    tone: "sky",
+    h: 78,
+  },
+  {
+    title: "Atomic Habits",
+    author: "James Clear",
+    note: "One percent better, most days.",
+    tone: "blush",
+    h: 94,
+  },
+  {
+    title: "Zero to One",
+    author: "Peter Thiel",
+    note: "Build the thing nobody is building.",
+    tone: "cobalt",
+    h: 88,
+  },
+  {
+    title: "Show Your Work!",
+    author: "Austin Kleon",
+    note: "The reason this page exists.",
+    tone: "sage",
+    h: 82,
+  },
+  {
+    title: "The Almanack of Naval Ravikant",
+    author: "Eric Jorgenson",
+    note: "Read twice. Underlined most of it.",
+    tone: "ink",
+    h: 96,
+  },
+] as const satisfies readonly {
+  title: string;
+  author: string;
+  note: string;
+  tone: Tone;
+  h: number;
+}[];
 
 export const socials = [
   { id: "instagram", label: "Instagram", href: "https://www.instagram.com/" },
@@ -221,11 +287,39 @@ export const workBySkill: Record<Skill, Record<string, string>> = {
     lumen: "The launch film, made alongside the product and its first iOS build.",
   },
   "Creative direction": {
-    hanami: "A spring palette, soft grain and a colour grade inspired by painted anime backgrounds.",
+    hanami:
+      "A spring palette, soft grain and a colour grade inspired by painted anime backgrounds.",
   },
 };
 
 export const themeLabels = {
   light: "Switch to light mode",
   dark: "Switch to dark mode",
+};
+
+export const navigation = {
+  label: "Sections",
+  menu: "Toggle navigation",
+  contact: "Say hi",
+  links: [
+    { href: "#companies", label: "Companies" },
+    { href: "#craft", label: "Craft" },
+    { href: "#work", label: "Work" },
+    { href: "#rewind", label: "Rewind" },
+    { href: "#books", label: "Books" },
+  ],
+};
+
+export const profile = {
+  portrait: null as string | null,
+  role: "Product designer & developer",
+  status: "Open for work",
+  intro: "I design and build apps and websites, and edit the films that introduce them.",
+  work: "View work",
+  companies: "Companies I’ve worked with",
+  covers: [
+    { image: train, label: "Show train window" },
+    { image: hanami, label: "Show hillside" },
+    { image: sky, label: "Show blue sky" },
+  ],
 };

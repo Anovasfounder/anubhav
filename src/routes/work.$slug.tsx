@@ -56,7 +56,7 @@ function ProjectPage() {
     <main className="px-4 pt-6 pb-24 md:px-6">
       <div className="mx-auto max-w-6xl">
         <div className="flex items-center justify-between">
-          <Button asChild variant="glossWhite" size="pill-sm">
+          <Button asChild variant="gloss" size="pill-sm">
             <Link to="/" hash="work">
               <ArrowLeft /> All work
             </Link>

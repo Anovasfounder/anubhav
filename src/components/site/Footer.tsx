@@ -18,29 +18,36 @@ const icons = {
   dribbble: Dribbble,
 } as const;
 
+export function SocialLinks({ compact = false }) {
+  return (
+    <ul className="flex flex-wrap justify-center gap-1 sm:gap-2">
+      {socials.map((s) => {
+        const Icon = icons[s.id];
+        return (
+          <li key={s.id}>
+            <a
+              href={s.href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={s.label}
+              data-social={s.id}
+              className={`social-glass grid place-items-center rounded-full ${compact ? "size-9" : "size-12"}`}
+            >
+              <Icon className="size-[18px]" />
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export function Footer() {
   return (
     <footer className="relative isolate overflow-clip px-6 pt-16 pb-12">
       <img src={train} alt="" loading="lazy" width={960} height={320} className="footer-train" />
       <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
-        <ul className="flex flex-wrap justify-center gap-2.5">
-          {socials.map((s) => {
-            const Icon = icons[s.id];
-            return (
-              <li key={s.id}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={s.label}
-                  className="gloss-white grid size-12 place-items-center rounded-[1.1rem]"
-                >
-                  <Icon className="size-[18px]" />
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+        <SocialLinks />
 
         <p className="mt-16 font-display text-[clamp(4rem,17vw,13rem)] leading-[0.85] font-bold tracking-[-0.07em] text-foreground/[0.06] select-none">
           anubhav

@@ -552,20 +552,6 @@ html.dark {
     background: var(--muted);
   }
 }
-@utility frost-control {
-  cursor: pointer;
-  background: #00205970;
-  backdrop-filter: blur(18px) saturate(140%);
-  box-shadow:
-    inset 0 1px 1px #fff8,
-    inset 0 0 0 1px #fff3,
-    var(--shadow-soft);
-  transition: background 300ms ease;
-  &:hover {
-    background: #002059a6;
-  }
-}
-
 /* Keep each chapter flat while reading. Anchor the tilt to its visible edge. */
 @keyframes chapter-entry {
   from {
@@ -769,25 +755,6 @@ button.draft-button {
     var(--shadow-soft);
 }
 
-@utility theme-toggle {
-  & svg {
-    grid-area: 1 / 1;
-    width: 19px;
-    height: 19px;
-    transition:
-      opacity 250ms ease,
-      transform 500ms var(--ease-glide);
-  }
-  html:not(.dark) & .lucide-sun,
-  .dark & .lucide-moon {
-    opacity: 0;
-    transform: rotate(-80deg) scale(0.35);
-  }
-  .dark & {
-    color: oklch(0.88 0.12 85);
-  }
-}
-
 .dark {
   & .glass {
     background: linear-gradient(
@@ -859,4 +826,173 @@ button.draft-button {
   & .skill-sheet {
     --highlight: color-mix(in oklab, var(--accent) 75%, var(--foreground));
   }
+}
+
+.liquid-nav {
+  &.glass {
+    background:
+      radial-gradient(130px 42px at var(--shine, 26%) -12%, oklch(1 0 0 / 54%), transparent),
+      linear-gradient(176deg, oklch(1 0 0 / 23%), transparent 50%, oklch(1 0 0 / 8%)),
+      color-mix(in oklab, var(--background) 64%, transparent);
+    backdrop-filter: blur(22px) saturate(185%);
+    box-shadow:
+      inset 0 1px 1px oklch(1 0 0 / 85%),
+      inset 0 -1px 1px oklch(1 0 0 / 40%),
+      inset 2px 0 4px oklch(1 0 0 / 24%),
+      inset -2px 0 4px oklch(1 0 0 / 20%),
+      inset 0 -5px 12px oklch(1 0 0 / 8%),
+      0 0 0 1px var(--hairline),
+      0 8px 26px oklch(0 0 0 / 20%);
+  }
+}
+
+/* A shallow textured lens with a moving reflection, shared by action controls. */
+@utility polished {
+  position: relative;
+  isolation: isolate;
+  transition: transform 250ms var(--ease-glide), filter 250ms ease, box-shadow 280ms ease;
+
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  &::before {
+    background: var(--noise);
+    opacity: .14;
+    mix-blend-mode: soft-light;
+  }
+
+  &::after {
+    background:
+      linear-gradient(114deg, transparent 39%, oklch(1 0 0 / 10%) 45%, oklch(1 0 0 / 45%) 50%, transparent 59%) 125% 0 / 300% 100% no-repeat,
+      radial-gradient(ellipse 75% 45% at 50% 0%, oklch(1 0 0 / 28%), transparent);
+    box-shadow:
+      inset 0 1px 1px oklch(1 0 0 / 85%),
+      inset 1px 0 3px oklch(1 0 0 / 38%),
+      inset -1px -1px 2px oklch(1 0 0 / 35%),
+      inset 0 -4px 8px oklch(0.19 0.08 256 / 23%);
+  }
+
+  &:is(:hover, :focus-visible) {
+    transform: translateY(-1px) scale(1.035);
+    filter: saturate(1.12) brightness(1.06);
+    &::after {
+      animation: glass-sweep 720ms ease-out both;
+    }
+  }
+
+  &:active { transform: scale(.95); }
+}
+
+@keyframes glass-sweep {
+  to { background-position: -25% 0, 0 0; }
+}
+
+:is(a,button):is(.gloss-blue,.gloss-white),
+a > .gloss-blue {
+  @apply polished;
+}
+
+@utility social-glass {
+  @apply polished;
+  color: oklch(1 0 0);
+  background:
+    linear-gradient(165deg, oklch(1 0 0 / 18%), transparent 50%, oklch(0 0 0 / 20%)),
+    var(--social-art, var(--social));
+  box-shadow:
+    inset 0 0 5px oklch(1 0 0 / 50%),
+    0 3px 8px color-mix(in oklab, var(--social) 30%, transparent);
+
+  &[data-social="instagram"] {
+    --social: oklch(0.58 0.24 5);
+    --social-art: radial-gradient(circle at 20% 110%, oklch(0.89 0.16 90), var(--social) 50%, oklch(0.49 0.26 302) 90%);
+  }
+  &[data-social="x"] { --social: oklch(0.24 0.03 260); }
+  &[data-social="github"] { --social: oklch(0.47 0.22 294); }
+  &[data-social="linkedin"] { --social: oklch(0.52 0.19 253); }
+  &[data-social="dribbble"] { --social: oklch(0.59 0.23 352); }
+}
+
+.liquid-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: var(--noise);
+  opacity: .1;
+  mix-blend-mode: overlay;
+  box-shadow: inset 0 0 8px oklch(1 0 0 / 75%);
+}
+
+@utility nav-lens {
+  position: relative;
+  isolation: isolate;
+  transition: color 240ms ease, transform 350ms var(--ease-glide);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -2px 0;
+    z-index: -1;
+    border-radius: inherit;
+    background:
+      radial-gradient(ellipse at 95% 15%, oklch(0.8 0.15 210 / 40%), transparent 28%),
+      linear-gradient(150deg, oklch(1 0 0 / 30%), transparent 55%, oklch(0.65 0.18 250 / 18%));
+    box-shadow:
+      inset 1px 1px 1px oklch(1 0 0 / 90%),
+      inset -1px -1px 1px oklch(0.85 0.08 230 / 80%),
+      inset 1px -3px 5px oklch(0.5 0.2 275 / 30%),
+      0 3px 9px oklch(0 0 0 / 16%);
+    opacity: 0;
+    transform: scale(.74);
+    transition: opacity 200ms ease, transform 360ms var(--ease-glide);
+  }
+  &:is(:hover,:focus-visible) {
+    transform: scale(1.06);
+    &::before { opacity: 1; transform: scale(1); }
+  }
+}
+
+@utility theme-toggle {
+  @apply polished;
+  color: oklch(0.99 0.02 94);
+  background: linear-gradient(oklch(0.55 0.17 250), oklch(0.82 0.11 228) 48%, oklch(0.95 0.11 88));
+  box-shadow: 0 2px 6px oklch(0 0 0 / 28%);
+  & .sun {
+    fill: oklch(0.95 0.16 95);
+    filter: drop-shadow(0 0 3px oklch(0.9 0.17 85));
+  }
+  & .wave { fill: oklch(0.59 0.16 246); }
+  & .stars, & .moon { opacity: 0; fill: oklch(0.98 0.045 95); }
+  & .moon, & .sun, & .stars {
+    transition: transform 380ms var(--ease-glide), opacity 220ms ease;
+  }
+  & .moon { transform: translateY(12px); }
+  .dark & {
+    color: oklch(0.66 0.14 244);
+    background: linear-gradient(oklch(0.16 0.05 270), oklch(0.38 0.16 269) 48%, oklch(0.84 0.13 214));
+    & .wave { fill: oklch(0.3 0.13 269); }
+    & .stars, & .moon { opacity: 1; transform: translateY(0); }
+    & .sun { opacity: 0; transform: translateY(15px); }
+  }
+}
+
+/* A single reveal across the entire viewport, including fixed glass surfaces. */
+html[data-theme-wipe] {
+  &::view-transition-old(root), &::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  &::view-transition-new(root) {
+    animation: theme-wipe 460ms cubic-bezier(.22,.65,.35,1) both;
+  }
+}
+
+@keyframes theme-wipe {
+  from { clip-path: circle(0 at var(--wipe-origin)); }
+  to { clip-path: circle(var(--wipe-radius) at var(--wipe-origin)); }
 }

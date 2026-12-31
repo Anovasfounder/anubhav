@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Check, Copy, Pencil, Send } from "lucide-react";
 import sky from "@/assets/sky.jpg";
-import { owner, portfolioControls } from "@/content/site";
+import { MeetingCard } from "./MeetingCard";
+import { meeting, owner, portfolioControls } from "@/content/site";
 import { SectionLabel } from "./SectionLabel";
 
 const MAX = 500;
@@ -48,7 +49,7 @@ export function Talk() {
           <div className="relative z-2 mx-auto max-w-2xl text-center">
             <div className="flex justify-center [&_*]:!text-primary-foreground [&_.glass]:!text-foreground">
               <SectionLabel kanji="話" index="06">
-                Book a call
+                {meeting.contact}
               </SectionLabel>
             </div>
             <h2 className="mt-10 font-display text-[clamp(1.7rem,4vw,3rem)] leading-[1.02] font-bold tracking-[-0.032em] text-balance">
@@ -58,10 +59,11 @@ export function Talk() {
               </em>
             </h2>
             <p className="mx-auto mt-6 max-w-md text-[16px] leading-relaxed text-primary-foreground/80">
-              No pitch, no deck. Send one line and we'll find twenty minutes to talk.
+              {meeting.intro}
             </p>
 
-            <form onSubmit={onSubmit} noValidate className="mx-auto mt-12 max-w-md">
+            <MeetingCard />
+            <form onSubmit={onSubmit} noValidate className="mx-auto mt-6 max-w-md">
               <div
                 data-ready={draftReady}
                 className="message-bar gloss-white flex items-center gap-2 rounded-full py-2 pr-2 pl-5 focus-within:ring-2 focus-within:ring-white/80 hover:!transform-none"

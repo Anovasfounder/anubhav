@@ -286,12 +286,18 @@ export const books = [
 }[];
 
 export const socials = [
-  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/" },
-  { id: "x", label: "X", href: "https://x.com/" },
-  { id: "github", label: "GitHub", href: "https://github.com/" },
-  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/" },
-  { id: "dribbble", label: "Dribbble", href: "https://dribbble.com/" },
+  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/anubhav.pro/" },
+  { id: "x", label: "X", href: "https://x.com/hereanubhav" },
+  { id: "github", label: "GitHub", href: "https://github.com/Anovasfounder" },
+  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/yoanubhav/" },
+  { id: "discord", label: "Discord", handle: "yo.anubhav" },
 ] as const;
+
+export const discordCopy = {
+  copy: "Copy username",
+  copied: "Copied",
+  manual: "Select the username to copy it.",
+};
 
 export const portfolioControls = {
   folder: "Selected work",
@@ -374,7 +380,7 @@ export const navigation = {
 };
 
 export const profile = {
-  portrait: null as string | null,
+  portrait: "/anubhav.jpg",
   role: "Full-stack developer & designer",
   status: "Open for work",
   intro:
@@ -440,3 +446,17 @@ export const playground = {
   sticker: "TAP ME",
   roll: (n: number) => `Rolled ${n}`,
 } as const;
+
+export const meeting = {
+  title: "Book a 15-minute meeting",
+  note: "Pick a time in your time zone. I’ll confirm by email.",
+  choose: "Propose a time",
+  date: "Preferred date and time",
+  submit: "Open email request",
+  invalid: "Please choose a future time.",
+  subject: "15-minute meeting request",
+  message: (local: string, india: string) =>
+    `Hi Anubhav,\n\nAre you available for a 15-minute meeting on ${local}${local === india ? "" : ` (${india} in India)`}? Please confirm or suggest another time.\n\nI’d like to discuss: `,
+  contact: "Get in touch",
+  intro: "Send a short message or suggest a time to meet.",
+};

@@ -827,7 +827,7 @@ a > .gloss-blue {
   &[data-social="x"] { --social: oklch(0.24 0.03 260); }
   &[data-social="github"] { --social: oklch(0.47 0.22 294); }
   &[data-social="linkedin"] { --social: oklch(0.52 0.19 253); }
-  &[data-social="dribbble"] { --social: oklch(0.59 0.23 352); }
+  &[data-social="discord"] { --social: oklch(0.55 0.21 276); }
 }
 
 @utility theme-toggle {

@@ -382,8 +382,61 @@ export const profile = {
   work: "View work",
 
   covers: [
-    { image: train, label: "Show train window" },
     { image: hanami, label: "Show hillside" },
     { image: sky, label: "Show blue sky" },
+    { image: train, label: "Show train window" },
   ],
 };
+
+export const mockups = {
+  quicklee: {
+    title: "Client workspace",
+    sections: ["Projects", "Clients", "Invoices"],
+    folders: ["Files", "Proposals", "Invoices"],
+    status: "Payment received",
+  },
+  glossline: {
+    title: "GlossLine",
+    subtitle: "300 icons · 6 finishes",
+    search: "Search icons",
+  },
+  univastra: {
+    title: "The wardrobe",
+    category: "Bespoke tailoring",
+    location: "Kurukshetra, India",
+    label: "Univastra",
+    pieces: [
+      { name: "Blazers", image: "/work/details/blazer.jpg" },
+      { name: "Jackets", image: "/work/details/jacket.jpg" },
+    ],
+  },
+  innovest: {
+    address: "innovest.in",
+    title: "Second homes",
+    category: "Wellness living",
+    image: "/work/details/villa.jpg",
+    action: "Explore properties",
+  },
+};
+
+export const playground = {
+  label: "Playground",
+  title: "Build a tiny app.",
+  accent: "Just for fun.",
+  intro: "Tap the coloured words to change the brief. Try your creation on the phone.",
+  sentence: ["Make a", "with a", "finish. On tap, send up", "."],
+  change: ["Change app", "Change finish", "Change effect"],
+  apps: [
+    { id: "dice", name: "dice roller", action: "Roll the dice" },
+    { id: "coin", name: "coin flipper", action: "Flip the coin" },
+    { id: "counter", name: "tap counter", action: "Add one" },
+  ],
+  finishes: ["glass", "pixel", "candy"],
+  effects: ["stars", "hearts", "bubbles"],
+  coin: ["Heads", "Tails"],
+  shuffle: "Surprise me",
+  reset: "Reset",
+  time: "9:41",
+  sticker: "TAP ME",
+  roll: (n: number) => `Rolled ${n}`,
+} as const;

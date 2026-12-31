@@ -1,3 +1,4 @@
+import { Playground } from "@/components/site/Playground";
 import { useEffect, useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Books } from "@/components/site/Books";
@@ -82,6 +83,7 @@ function Index() {
           <Work />
           <Rewind />
           <Books />
+          <Playground />
           <Talk />
         </main>
         <Footer />

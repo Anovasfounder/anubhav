@@ -47,7 +47,7 @@ export function Talk() {
           />
           <div className="relative z-2 mx-auto max-w-2xl text-center">
             <div className="flex justify-center [&_*]:!text-primary-foreground [&_.glass]:!text-foreground">
-              <SectionLabel kanji="話" index="05">
+              <SectionLabel kanji="話" index="06">
                 Book a call
               </SectionLabel>
             </div>

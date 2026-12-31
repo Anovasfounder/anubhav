@@ -3,6 +3,7 @@ import { useRef } from "react";
 import { Aperture, ArrowUpRight, CodeXml, Layers3, PanelsTopLeft, Scissors, X } from "lucide-react";
 import { Drawer } from "vaul";
 import { crafts, projects, workBySkill, workCopy, type Project } from "@/content/site";
+import { ProjectMockup } from "./ProjectMockup";
 import { SectionLabel } from "./SectionLabel";
 
 export function ProjectMark({
@@ -88,8 +89,8 @@ function SkillFolder({ skill }: { skill: (typeof crafts)[number] }) {
             {examples.slice(0, 3).map(({ project }) => (
               <img
                 key={project.slug}
-                className="folder-cover"
-                src={project.image}
+                className="folder-cover !object-contain bg-white p-[12%]"
+                src={project.logo}
                 alt=""
                 loading="lazy"
               />
@@ -141,7 +142,11 @@ function SkillFolder({ skill }: { skill: (typeof crafts)[number] }) {
               <div className="space-y-8">
                 {examples.map(({ project, note }) => (
                   <article className="surface overflow-hidden rounded-3xl" key={project.slug}>
-                    <ProjectMedia project={project} />
+                    {"video" in project ? (
+                      <ProjectMedia project={project} />
+                    ) : (
+                      <ProjectMockup slug={project.slug} />
+                    )}
                     <div className="p-5 sm:p-7">
                       <div className="flex items-center gap-3">
                         <ProjectMark project={project} className="size-11 text-lg" />
@@ -196,7 +201,10 @@ export function Work() {
         </h3>
         <ul className="mt-4 grid gap-4 sm:grid-cols-2">
           {projects
-            .filter((project) => !("video" in project))
+            .filter(
+              (project): project is Exclude<(typeof projects)[number], { video: string }> =>
+                !("video" in project),
+            )
             .map((project) => (
               <li key={project.slug}>
                 <Link
@@ -204,7 +212,7 @@ export function Work() {
                   params={{ slug: project.slug }}
                   className="surface group block h-full overflow-hidden rounded-2xl"
                 >
-                  <ProjectMedia project={project} />
+                  <ProjectMockup slug={project.slug} />
                   <div className="flex items-center gap-3 p-4">
                     <ProjectMark project={project} className="size-9" />
                     <div>

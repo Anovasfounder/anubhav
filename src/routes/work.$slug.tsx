@@ -1,9 +1,9 @@
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ProjectMark } from "@/components/site/Work";
-import { projects } from "@/content/site";
+import { ProjectMark, ProjectMedia } from "@/components/site/Work";
+import { projects, workCopy } from "@/content/site";
 
 export const Route = createFileRoute("/work/$slug")({
   loader: ({ params }) => {
@@ -58,30 +58,23 @@ function ProjectPage() {
         <div className="flex items-center justify-between">
           <Button asChild variant="gloss" size="pill-sm">
             <Link to="/" hash="work">
-              <ArrowLeft /> All work
+              <ArrowLeft /> {workCopy.back}
             </Link>
           </Button>
           <ThemeToggle />
         </div>
 
-        <div className="grain vignette rise-in relative mt-6 aspect-[16/9] overflow-hidden rounded-[2.5rem] bg-muted shadow-(--shadow-float)">
-          <img
-            src={project.image}
-            alt=""
-            fetchPriority="high"
-            width={1600}
-            height={900}
-            className="size-full object-cover"
-          />
+        <div className="mx-auto mt-6 max-w-4xl overflow-hidden rounded-2xl bg-muted shadow-(--shadow-float)">
+          <ProjectMedia project={project} />
         </div>
-
         <article className="mx-auto mt-14 max-w-2xl px-2">
           <div className="flex items-center gap-4">
             <ProjectMark project={project} className="size-12 text-xl" />
             <div className="min-w-0 text-[13px] text-muted-foreground">
               <p className="text-[15px] font-medium text-foreground">{project.company}</p>
               <p>
-                {project.role} · {project.year}
+                {project.role}
+                {"video" in project && ` · ${workCopy.silent}`}
               </p>
             </div>
           </div>
@@ -94,6 +87,15 @@ function ProjectPage() {
             ))}
           </div>
 
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noreferrer"
+            className="gloss-blue mt-8 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium"
+          >
+            {workCopy.visit}
+            <ArrowUpRight size={16} />
+          </a>
           <Link
             to="/work/$slug"
             params={{ slug: next.slug }}
@@ -101,7 +103,7 @@ function ProjectPage() {
           >
             <ProjectMark project={next} className="size-11 text-lg" />
             <span className="min-w-0">
-              <span className="block text-[13px] text-muted-foreground">Next page</span>
+              <span className="block text-[13px] text-muted-foreground">{workCopy.next}</span>
               <span className="block truncate font-display text-[17px] font-semibold tracking-[-0.02em]">
                 {next.title}
               </span>

@@ -1,28 +1,64 @@
+import { Link } from "@tanstack/react-router";
 import { useRef } from "react";
-import { Aperture, ChevronDown, CodeXml, Layers3, PanelsTopLeft, Scissors, X } from "lucide-react";
+import { Aperture, ArrowUpRight, CodeXml, Layers3, PanelsTopLeft, Scissors, X } from "lucide-react";
 import { Drawer } from "vaul";
-import {
-  crafts,
-  darkTones,
-  projects,
-  toneVar,
-  workBySkill,
-  workCopy,
-  type Project,
-} from "@/content/site";
+import { crafts, projects, workBySkill, workCopy, type Project } from "@/content/site";
 import { SectionLabel } from "./SectionLabel";
 
-export function ProjectMark({ project, className = "" }: { project: Project; className?: string }) {
+export function ProjectMark({
+  project,
+  className = "",
+}: {
+  project: Pick<Project, "logo">;
+  className?: string;
+}) {
   return (
-    <span
-      aria-hidden="true"
-      style={{ background: toneVar(project.tone) }}
-      className={`grain grid shrink-0 place-items-center overflow-hidden rounded-[30%] font-display font-bold shadow-[inset_0_1px_0_oklch(1_0_0/45%),inset_0_-6px_10px_-4px_oklch(0.2_0.012_260/25%),0_0_0_1px_var(--hairline)] ${
-        darkTones.has(project.tone) ? "text-primary-foreground" : "text-ink"
-      } ${className}`}
+    <img
+      src={project.logo}
+      alt=""
+      width={44}
+      height={44}
+      className={`shrink-0 rounded-[25%] bg-white object-contain ring-1 ring-border ${className}`}
+    />
+  );
+}
+
+export function ProjectMedia({ project }: { project: Project }) {
+  if (project.video)
+    return (
+      <video
+        key={project.video}
+        controls
+        playsInline
+        preload="none"
+        aria-label={project.title}
+        poster={project.image}
+        src={project.video}
+        className="aspect-video w-full bg-black"
+      />
+    );
+  return (
+    <img
+      src={project.image}
+      alt=""
+      width={1440}
+      height={900}
+      loading="lazy"
+      className="aspect-[8/5] w-full object-cover object-top"
+    />
+  );
+}
+
+function CaseLink({ project }: { project: Project }) {
+  return (
+    <Link
+      to="/work/$slug"
+      params={{ slug: project.slug }}
+      className="gloss-blue inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium"
     >
-      <span className="relative z-2">{project.mark}</span>
-    </span>
+      {workCopy.story}
+      <ArrowUpRight size={15} aria-hidden="true" />
+    </Link>
   );
 }
 
@@ -105,13 +141,7 @@ function SkillFolder({ skill }: { skill: (typeof crafts)[number] }) {
               <div className="space-y-8">
                 {examples.map(({ project, note }) => (
                   <article className="surface overflow-hidden rounded-3xl" key={project.slug}>
-                    <img
-                      src={project.image}
-                      width={1600}
-                      height={900}
-                      alt=""
-                      className="aspect-video w-full object-cover"
-                    />
+                    <ProjectMedia project={project} />
                     <div className="p-5 sm:p-7">
                       <div className="flex items-center gap-3">
                         <ProjectMark project={project} className="size-11 text-lg" />
@@ -119,26 +149,16 @@ function SkillFolder({ skill }: { skill: (typeof crafts)[number] }) {
                           <h3 className="font-display text-lg font-semibold tracking-tight">
                             {project.company}
                           </h3>
-                          <p className="text-xs text-muted-foreground">
-                            {project.role} · {project.year}
-                          </p>
+                          <p className="text-xs text-muted-foreground">{project.role}</p>
                         </div>
                       </div>
                       <h4 className="mt-5 font-display text-2xl font-bold tracking-tight sm:text-3xl">
                         {project.title}
                       </h4>
                       <p className="mt-2 leading-relaxed text-muted-foreground">{note}</p>
-                      <details className="group mt-5 border-t border-border pt-4">
-                        <summary className="flex cursor-pointer items-center justify-between text-sm font-medium text-primary">
-                          {workCopy.story}
-                          <ChevronDown className="size-4 transition-transform group-open:rotate-180" />
-                        </summary>
-                        {project.story.map((paragraph) => (
-                          <p className="mt-4 leading-relaxed" key={paragraph}>
-                            {paragraph}
-                          </p>
-                        ))}
-                      </details>
+                      <div className="mt-5">
+                        <CaseLink project={project} />
+                      </div>
                     </div>
                   </article>
                 ))}
@@ -171,6 +191,56 @@ export function Work() {
             <SkillFolder key={skill.name} skill={skill} />
           ))}
         </ul>
+        <h3 className="mt-12 border-t pt-8 font-display text-xl font-semibold tracking-tight">
+          {workCopy.cases}
+        </h3>
+        <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+          {projects
+            .filter((project) => !("video" in project))
+            .map((project) => (
+              <li key={project.slug}>
+                <Link
+                  to="/work/$slug"
+                  params={{ slug: project.slug }}
+                  className="surface group block h-full overflow-hidden rounded-2xl"
+                >
+                  <ProjectMedia project={project} />
+                  <div className="flex items-center gap-3 p-4">
+                    <ProjectMark project={project} className="size-9" />
+                    <div>
+                      <h4 className="font-semibold">{project.company}</h4>
+                      <p className="mt-0.5 text-[13px] text-muted-foreground">{project.title}</p>
+                    </div>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="ml-auto size-4 shrink-0 group-hover:text-primary"
+                    />
+                  </div>
+                </Link>
+              </li>
+            ))}
+        </ul>
+        <h3 className="mt-10 border-t pt-8 font-display text-xl font-semibold tracking-tight">
+          {workCopy.films}
+        </h3>
+        {projects
+          .filter((project) => "video" in project)
+          .map((project) => (
+            <article
+              key={project.slug}
+              className="surface mt-4 grid items-center overflow-hidden rounded-2xl md:grid-cols-[1.7fr_1fr]"
+            >
+              <ProjectMedia project={project} />
+              <div className="p-5">
+                <p className="text-xs text-muted-foreground">{workCopy.silent}</p>
+                <h4 className="mt-2 font-display text-xl font-semibold">{project.title}</h4>
+                <p className="my-4 text-sm leading-relaxed text-muted-foreground">
+                  {project.short}
+                </p>
+                <CaseLink project={project} />
+              </div>
+            </article>
+          ))}
       </div>
     </section>
   );

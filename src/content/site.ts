@@ -1,8 +1,5 @@
 import train from "@/assets/footer-train.jpg";
 import sky from "@/assets/sky.jpg";
-import lumen from "@/assets/work-lumen.jpg";
-import kumo from "@/assets/work-kumo.jpg";
-import orbit from "@/assets/work-orbit.jpg";
 import hanami from "@/assets/work-hanami.jpg";
 
 export type Tone = "sky" | "cobalt" | "sage" | "blush" | "sand" | "ink" | "paper";
@@ -74,81 +71,135 @@ export const tools = [
   { name: "AI, everywhere", note: "the multiplier" },
 ] as const;
 
-export type Project = {
-  slug: string;
-  title: string;
-  company: string;
-  mark: string;
-  tone: Tone;
-  year: string;
-  role: string;
-  short: string;
-  image: string;
-  story: readonly string[];
-};
+type Brand = { company: string; logo: string; url: string };
 
-export const projects: readonly Project[] = [
+const brands = {
+  anovas: { company: "Anovas", logo: "/work/logos/anovas.png", url: "https://anovas.co.in/" },
+  quicklee: { company: "Quicklee", logo: "/work/logos/quicklee.png", url: "https://quicklee.pro/" },
+  gloss: {
+    company: "GlossLine",
+    logo: "/work/logos/gloss.svg",
+    url: "https://gloss-line.vercel.app/",
+  },
+  totem: { company: "Totem", logo: "/work/logos/totem.png", url: "https://totemservices.org/" },
+  bihar: {
+    company: "Bihar Innovation",
+    logo: "/work/logos/bihar.svg",
+    url: "https://www.biharinnovation.in/",
+  },
+  stancord: {
+    company: "Stancord",
+    logo: "/work/logos/stancord.png",
+    url: "https://in.stancord.com/",
+  },
+  univastra: {
+    company: "Univastra",
+    logo: "/work/logos/univastra.jpg",
+    url: "https://www.univastra.shop/",
+  },
+  innovest: { company: "Innovest", logo: "/work/logos/innovest.png", url: "https://innovest.in/" },
+} satisfies Record<string, Brand>;
+
+export const experience = [
   {
-    slug: "lumen",
-    title: "A money app that feels calm",
-    company: "Lumen",
-    mark: "L",
-    tone: "cobalt",
-    year: "2026",
-    role: "Product design · iOS build",
-    short: "Banking for people who hate banking apps. Designed and built the first version.",
-    image: lumen,
-    story: [
-      "Lumen started as a single question: what if checking your balance didn't raise your pulse? Every screen was cut down until only one number and one action were left.",
-      "I designed the product, built the iOS app, and made the launch film. Three jobs, one pair of hands, six weeks.",
+    heading: "My ventures & tools",
+    roles: [
+      { ...brands.anovas, role: "Founder", focus: "Creative agency" },
+      { ...brands.quicklee, role: "CEO", focus: "Client management" },
+      { ...brands.gloss, role: "Creator", focus: "Icon library" },
     ],
   },
   {
-    slug: "kumo",
-    title: "Notes with nothing in the way",
-    company: "Kumo",
-    mark: "雲",
-    tone: "sage",
-    year: "2026",
-    role: "UI / UX · Web app",
-    short: "A writing tool with one font, one colour and no settings page.",
-    image: kumo,
-    story: [
-      "Kumo means cloud. The brief was a notes app you forget you're using — so the interface disappears the moment you start typing.",
-      "I took it from first sketch to a working web app, including the tiny details: the cursor, the save sound, the empty state.",
-    ],
-  },
-  {
-    slug: "orbit",
-    title: "A studio site that moves like liquid",
-    company: "Orbit Studio",
-    mark: "O",
-    tone: "sky",
-    year: "2025",
-    role: "Design · Development",
-    short: "Website for a motion studio. Glass, gloss and a 98 performance score.",
-    image: orbit,
-    story: [
-      "Orbit makes glossy 3D films, and wanted a site that felt like one without loading like one.",
-      "I designed and coded it for their agency partner — real-time glass effects, tuned until it ran smoothly on a five-year-old phone.",
-    ],
-  },
-  {
-    slug: "hanami",
-    title: "Forty seconds of spring",
-    company: "Hanami",
-    mark: "花",
-    tone: "blush",
-    year: "2025",
-    role: "Editing · Creative direction",
-    short: "A brand film cut from phone footage. Grain added on purpose.",
-    image: hanami,
-    story: [
-      "A small tea brand, a folder of shaky phone clips and no budget for a shoot. The edit had to do everything.",
-      "I found the rhythm in the footage, graded it like an old anime background, and let the silence stay in.",
+    heading: "Agencies I’ve worked with",
+    roles: [
+      { ...brands.totem, role: "Full-stack developer", focus: "Digital marketing" },
+      { ...brands.bihar, role: "Full-stack developer", focus: "Business software" },
+      { ...brands.stancord, role: "Full-stack developer", focus: "Web services" },
     ],
   },
 ];
+
+export type Project = Brand & {
+  slug: string;
+  title: string;
+  role: string;
+  short: string;
+  image: string;
+  video?: string;
+  story: readonly string[];
+};
+
+export const projects = [
+  {
+    ...brands.quicklee,
+    slug: "quicklee",
+    title: "From the first enquiry to a paid invoice",
+    role: "CEO",
+    short: "A workspace for managing leads, sharing files and collecting payments.",
+    image: "/work/quicklee.jpg",
+    story: [
+      "A client asks for the latest file. The project is in one tab, the conversation in another, and the invoice is buried in a third. That everyday handoff is the problem we tackle at Quicklee.",
+      "The team starts with a lead, follows the project and prepares GST documents using details already on file. On the other side, a client opens a private link to find files, messages and documents. The team can approve a new device without asking the client to create an account.",
+      "An invoice can go out over WhatsApp. Back in the workspace, the team can see which payments are overdue. Lee drafts the follow-up and leaves the final decision to the person who knows the client.",
+    ],
+  },
+  {
+    ...brands.gloss,
+    slug: "glossline",
+    title: "One set of 300 icons, six finishes",
+    role: "Icon library creator",
+    short:
+      "A searchable library for comparing the same icon in glass, line, metal, 3D, glow and pixel styles.",
+    image: "/work/gloss.jpg",
+    story: [
+      "I wanted to compare how the same symbol would feel in different interfaces. A heart in a thin toolbar needs a different treatment from a heart on a glossy player control.",
+      "I built GlossLine around a shared set of 300 icons. Each finish has its own constraints. The line version uses a consistent stroke and rounded ends, while the pixel version works within a 20 × 20 grid. Glass adds a frosted layer above a solid shape.",
+      "The library puts search and visual previews together. Someone looking for a single symbol can go straight to it, while someone choosing a style can compare entire sets before opening one.",
+    ],
+  },
+  {
+    ...brands.univastra,
+    slug: "univastra",
+    title: "A digital wardrobe for a tailoring studio",
+    role: "Website development · Anovas",
+    short:
+      "A menswear catalogue that leads from browsing garments to visiting the Kurukshetra store.",
+    image: "/work/univastra.jpg",
+    story: [
+      "A first-time visitor might know they need a suit for an event, know the label they want, or simply want to see the tailor’s work. My website project for Univastra gives each visitor a way into the collection.",
+      "The wardrobe groups pieces by garment, from casual shirts and denim to blazers and kurta pyjamas. A separate brand list gives shoppers a second route, and the gallery lets them see the studio’s work before a fitting.",
+      "The last step happens in person. The visit section brings the map, opening hours and contact details together so a shopper can plan a trip to the studio in Sector 17.",
+    ],
+  },
+  {
+    ...brands.innovest,
+    slug: "innovest",
+    title: "Introducing a second home through its setting",
+    role: "Website development · Anovas",
+    short:
+      "A real estate website that introduces the Swaragya villa community through coastal imagery and daily life.",
+    image: "/work/innovest.jpg",
+    story: [
+      "For Innovest, the website had to introduce both a developer and a particular way of living. The opening view uses coastal footage to place visitors in the landscape before introducing Swaragya.",
+      "The page moves from the setting to the developer’s approach to wellness and senior living. A dedicated link lets visitors explore the villa community immediately, while the rest of the page explains the broader portfolio.",
+      "Project details, client accounts and an enquiry form give visitors a path from an initial impression to a conversation about a specific property.",
+    ],
+  },
+  {
+    ...brands.anovas,
+    slug: "anovas",
+    title: "The Anovas agency film",
+    role: "Founder · Video editor",
+    short: "A 40-second motion edit for the homepage of the creative agency I founded.",
+    image: "/work/anovas.jpg",
+    video: "/work/anovas.mp4",
+    story: [
+      "I founded Anovas to bring design, development and motion together. For the homepage film, I had about 40 seconds to explain that range to someone landing on the site for the first time.",
+      "I opened on a search field and cut to the questions behind it. The type expands to fill the screen, then gives way to cards and a moving cursor. Those changes in scale separate the services without interrupting the sequence.",
+      "For the delivery beat, a clock card drifts past a steady line of type. I let the surrounding cards fall out of focus, then cleared the frame for the purple Anovas mark at the end.",
+    ],
+  },
+] as const satisfies readonly Project[];
 
 export const songs = [
   { title: "Nights", artist: "Frank Ocean", note: "for the 2 a.m. builds", tone: "sand" },
@@ -261,34 +312,40 @@ export const workCopy = {
   label: "Selected work",
   heading: "Open a folder.",
   accent: "See how I work.",
-  story: "Project story",
+  story: "Read case study",
+  visit: "Visit site",
+  films: "Editing",
+  cases: "Case studies",
+  silent: "Silent preview",
+  next: "Next case study",
+  back: "All work",
   close: "Close folder",
   count: (n: number) => `${n} ${n === 1 ? "project" : "projects"}`,
 };
 
 type Skill = (typeof crafts)[number]["name"];
 
-export const workBySkill: Record<Skill, Record<string, string>> = {
+type Slug = (typeof projects)[number]["slug"];
+export const workBySkill: Record<Skill, Partial<Record<Slug, string>>> = {
   Code: {
-    orbit: "Real-time glass effects tuned to run smoothly on a five-year-old phone.",
-    kumo: "A web editor with a custom cursor, a save sound and a quiet empty state.",
-    lumen: "The first iOS build, from the balance screen to the launch version.",
+    glossline: "Search a shared catalogue across six icon styles.",
+    univastra: "Browse menswear by category, label or gallery.",
+    innovest: "Explore a villa community and enquire about a project.",
   },
   "Product design": {
-    lumen: "One number and one action per screen to make checking a balance feel calmer.",
-    kumo: "A writing tool with one font, one colour and no settings to configure.",
+    quicklee: "Follow a lead through client approval, invoicing and payment.",
+    glossline: "Compare finishes before choosing a set.",
   },
   "UI / UX": {
-    kumo: "The interface disappears as soon as you start typing.",
-    orbit: "An interface that brings the studio’s glass and motion work into the browser.",
+    univastra: "From a digital wardrobe to a fitting in Kurukshetra.",
+    innovest: "From the first coastal view to a property enquiry.",
+    glossline: "A visual index for a 300-icon collection.",
   },
   Editing: {
-    hanami: "A forty-second cut shaped by the rhythm of handheld footage and moments of silence.",
-    lumen: "The launch film, made alongside the product and its first iOS build.",
+    anovas: "Kinetic type, floating cards and a purple logo reveal for the agency homepage.",
   },
   "Creative direction": {
-    hanami:
-      "A spring palette, soft grain and a colour grade inspired by painted anime backgrounds.",
+    anovas: "How the film brings web, software and creative services into a single sequence.",
   },
 };
 
@@ -318,11 +375,12 @@ export const navigation = {
 
 export const profile = {
   portrait: null as string | null,
-  role: "Product designer & developer",
+  role: "Full-stack developer & designer",
   status: "Open for work",
-  intro: "I design and build apps and websites, and edit the films that introduce them.",
+  intro:
+    "I founded Anovas, lead Quicklee as CEO and built GlossLine. I also edit films for the web.",
   work: "View work",
-  companies: "Companies I’ve worked with",
+
   covers: [
     { image: train, label: "Show train window" },
     { image: hanami, label: "Show hillside" },

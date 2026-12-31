@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowDown, MapPin } from "lucide-react";
-import { owner, profile, projects } from "@/content/site";
+import { owner, profile, experience } from "@/content/site";
 import { SocialLinks } from "./Footer";
 import { ProjectMark } from "./Work";
 
@@ -112,25 +112,29 @@ export function Hero() {
           </div>
         </div>
       </section>
-      <section id="companies" className="chapter">
-        <h2 className="font-display text-xl font-semibold tracking-tight">{profile.companies}</h2>
-        <ul className="mt-4 grid grid-cols-2 overflow-hidden rounded-xl border border-border bg-card/50">
-          {projects.map((project) => (
-            <li
-              key={project.slug}
-              className="grid grid-cols-[auto_1fr] content-start items-center gap-x-2 gap-y-1.5 p-3 text-sm odd:border-r [&:nth-child(n+3)]:border-t sm:gap-x-3 sm:gap-y-0 sm:p-4"
-            >
-              <ProjectMark
-                project={project}
-                className="size-7 text-sm sm:row-span-2 sm:size-9 sm:text-lg"
-              />
-              <strong className="font-semibold">{project.company}</strong>
-              <span className="col-span-2 text-xs text-muted-foreground sm:col-span-1 sm:text-[13px]">
-                {project.role}
-              </span>
-            </li>
-          ))}
-        </ul>
+      <section id="companies" className="chapter space-y-7">
+        {experience.map(({ heading, roles }) => (
+          <div key={heading}>
+            <h2 className="font-display text-xl font-semibold tracking-tight">{heading}</h2>
+            <ul className="mt-3 grid divide-y overflow-hidden rounded-xl border bg-card/50 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              {roles.map((item) => (
+                <li
+                  key={item.company}
+                  className="flex items-center gap-3 p-3 sm:flex-col sm:items-start lg:flex-row lg:items-center"
+                >
+                  <ProjectMark project={item} className="size-9" />
+                  <div>
+                    <strong className="block text-sm font-semibold">{item.company}</strong>
+                    <span className="block text-xs text-muted-foreground">{item.role}</span>
+                  </div>
+                  <span className="ml-auto hidden text-right text-xs text-muted-foreground min-[380px]:block sm:hidden">
+                    {item.focus}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </section>
     </>
   );
